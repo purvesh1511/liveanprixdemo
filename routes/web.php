@@ -6,6 +6,9 @@ use App\Http\Controllers\FormController;
 use App\Http\Controllers\BlogController;
 use App\Http\Controllers\SitemapController;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Artisan;
+
+
 
 // Public routes
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -34,6 +37,10 @@ Route::get('/blog/{slug}', [BlogController::class, 'show'])->name('blog.show');
 Route::post('/contact/submit', [FormController::class, 'contactSubmit'])->name('contact.submit');
 Route::post('/hire/submit', [FormController::class, 'hireSubmit'])->name('hire.submit');
 Route::post('/newsletter/subscribe', [FormController::class, 'newsletterSubscribe'])->name('newsletter.subscribe');
+
+// Leftovers from the old WordPress site
+Route::permanentRedirect('/feed', config('anprix.url') . '/blog');
+Route::get('/hello-world', fn () => abort(410));
 
 // Sitemap
 Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
@@ -91,4 +98,27 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(fun
     // Settings
     Route::get('settings', [\App\Http\Controllers\Admin\SettingController::class, 'index'])->name('settings.index');
     Route::patch('settings', [\App\Http\Controllers\Admin\SettingController::class, 'update'])->name('settings.update');
+
+    // Cache commands for hosting without SSH, e.g. /admin/artisan/view-clear
+    Route::get('artisan/{command}', function (string $command) {
+        $commands = [
+            'optimize-clear' => 'optimize:clear', // clear everything below
+            'cache-clear'    => 'cache:clear',
+            'config-clear'   => 'config:clear',
+            'route-clear'    => 'route:clear',
+            'view-clear'     => 'view:clear',
+            'event-clear'    => 'event:clear',
+            'optimize'       => 'optimize',       // build config, route, view & event caches
+            'config-cache'   => 'config:cache',
+            'route-cache'    => 'route:cache',
+            'view-cache'     => 'view:cache',
+            'event-cache'    => 'event:cache',
+        ];
+
+        Artisan::call($commands[$command]);
+        $output = trim(Artisan::output()) ?: 'Done.';
+
+        return response('<pre>php artisan ' . $commands[$command] . "\n\n" . e($output) . '</pre>');
+    })->whereIn('command', ['optimize-clear', 'cache-clear', 'config-clear', 'route-clear', 'view-clear', 'event-clear', 'optimize', 'config-cache', 'route-cache', 'view-cache', 'event-cache'])
+      ->name('artisan');
 });

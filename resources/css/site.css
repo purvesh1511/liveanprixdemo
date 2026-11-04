@@ -1,0 +1,60 @@
+/* Site styles first, then Tailwind — same cascade order as the old separate <link>s */
+@import "../../public/assets/css/style.min.css";
+
+/* Arial/Liberation Sans scaled to Inter's metrics, so the web-font swap doesn't shift layout (CLS) */
+@font-face {
+    font-family: "Inter Fallback";
+    src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("LiberationSans");
+    size-adjust: 107.12%;
+    ascent-override: 90.44%;
+    descent-override: 22.52%;
+    line-gap-override: 0%;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Skip style/layout/paint for below-the-fold sections until they near the viewport (cuts LCP render delay) */
+main > section ~ section,
+body > footer {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 900px;
+}
+
+/* ---------- Quick inquiry popup ---------- */
+.inquiry-popup.is-open { display: flex; }
+.inquiry-popup.is-open .inquiry-popup-backdrop { animation: inquiryFade .25s ease; }
+.inquiry-popup.is-open .inquiry-popup-panel { animation: inquiryPop .35s cubic-bezier(.23, 1, .32, 1); }
+@keyframes inquiryFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes inquiryPop { from { opacity: 0; transform: translateY(24px) scale(.97); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+    .inquiry-popup.is-open .inquiry-popup-backdrop,
+    .inquiry-popup.is-open .inquiry-popup-panel { animation: none; }
+}
+
+/* Open frame around the brand copy (gradient edges, like a bracket) */
+.inquiry-frame::before,
+.inquiry-frame::after { content: ''; position: absolute; pointer-events: none; }
+.inquiry-frame::before {
+    inset: 0 0 0 0;
+    border: 2px solid transparent;
+    border-left-color: rgba(0, 255, 179, .7);
+    border-bottom-color: rgba(0, 183, 255, .7);
+    border-radius: 0 0 0 18px;
+}
+.inquiry-frame::after {
+    top: 0; right: 0; width: 45%; height: 2px;
+    background: linear-gradient(90deg, transparent, #00ffb3);
+}
+.contact-form-input.is-invalid { border-color: #ef4444; }
+select.contact-form-input option { background: #111111; color: #fff; }
+
+/* Compact fields inside the popup so it fits on screen without scrolling */
+#inquiryPopupForm .contact-form-input { padding: 11px 16px 11px 38px; border-radius: 12px; font-size: 14px; }
+#inquiryPopupForm select.contact-form-input { padding-right: 34px; }
+#inquiryPopupForm textarea.contact-form-input { padding-top: 10px; }
+#inquiryPopupForm .contact-form-label { font-size: 11px; margin-bottom: 5px; }
+#inquiryPopupForm .contact-form-input-wrap textarea ~ .input-icon { top: 14px; }
+.inquiry-no-scrollbar { scrollbar-width: none; }
+.inquiry-no-scrollbar::-webkit-scrollbar { display: none; }

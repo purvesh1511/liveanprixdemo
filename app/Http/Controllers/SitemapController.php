@@ -2,13 +2,14 @@
 namespace App\Http\Controllers;
 
 use App\Models\BlogPost;
+use Carbon\Carbon;
 use Illuminate\Http\Response;
 
 class SitemapController extends Controller
 {
     public function index(): Response
     {
-        $url = config('anprix.url', 'https://anprix.com');
+        $url = config('anprix.url', 'https://www.anprix.com');
         $pages = [
             ['loc' => '/', 'priority' => '1.0'],
             ['loc' => '/about', 'priority' => '0.9'],
@@ -35,10 +36,16 @@ class SitemapController extends Controller
         $xml = '<?xml version="1.0" encoding="UTF-8"?>';
         $xml .= '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">';
 
+        $latestPost = $posts->max('updated_at');
+
         foreach ($pages as $page) {
+            $lastmod = $this->pageLastModified($page['loc'], $latestPost);
+
             $xml .= '<url>';
             $xml .= '<loc>' . $url . $page['loc'] . '</loc>';
-            $xml .= '<lastmod>' . now()->toIso8601String() . '</lastmod>';
+            if ($lastmod) {
+                $xml .= '<lastmod>' . $lastmod->toIso8601String() . '</lastmod>';
+            }
             $xml .= '<priority>' . $page['priority'] . '</priority>';
             $xml .= '</url>';
         }
@@ -54,5 +61,20 @@ class SitemapController extends Controller
         $xml .= '</urlset>';
 
         return response($xml, 200)->header('Content-Type', 'application/xml');
+    }
+
+    /**
+     * Real last-modified date for a static page (its view file's mtime), so Google
+     * can trust lastmod instead of seeing every page "change" on every fetch.
+     */
+    private function pageLastModified(string $loc, ?Carbon $latestPost): ?Carbon
+    {
+        if ($loc === '/blog') {
+            return $latestPost;
+        }
+
+        $view = resource_path('views/pages/' . ($loc === '/' ? 'home' : ltrim($loc, '/')) . '.blade.php');
+
+        return is_file($view) ? Carbon::createFromTimestamp(filemtime($view)) : null;
     }
 }

@@ -490,8 +490,8 @@
             @php
             $missionStats = [
                 ['value' => 10, 'suffix' => '+', 'label' => 'Years Building', 'icon' => 'fa-calendar-check', 'color' => '#00ffb3'],
-                ['value' => 250, 'suffix' => '+', 'label' => 'Websites Delivered', 'icon' => 'fa-globe', 'color' => '#00b7ff'],
-                ['value' => 150, 'suffix' => '+', 'label' => 'Happy Clients', 'icon' => 'fa-users', 'color' => '#00ffb3'],
+                ['value' => 100, 'suffix' => '+', 'label' => 'Projects Delivered', 'icon' => 'fa-globe', 'color' => '#00b7ff'],
+                ['value' => 50, 'suffix' => '+', 'label' => 'Happy Clients', 'icon' => 'fa-users', 'color' => '#00ffb3'],
                 ['value' => 24, 'suffix' => '/7', 'label' => 'Dedicated Support', 'icon' => 'fa-headset', 'color' => '#00b7ff'],
             ];
             @endphp

@@ -253,7 +253,7 @@
                                 <label class="contact-form-label">Phone (optional)</label>
                                 <div class="contact-form-input-wrap">
                                     <i class="fas fa-phone input-icon"></i>
-                                    <input type="tel" name="phone" placeholder="+91 63550 35217" class="contact-form-input">
+                                    <input type="tel" name="phone" placeholder="+91 63573 76106" class="contact-form-input">
                                 </div>
                             </div>
 

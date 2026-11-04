@@ -114,9 +114,11 @@
             <!-- MAIN IMAGE SHOWCASE -->
             <div class="relative w-full max-w-full lg:max-w-2xl mx-auto">
                 <div class="glass-card rounded-[22px] sm:rounded-[30px] p-1 sm:p-2 hero-image-glow pulse-ring text-center">
-                    <img src="{{ asset('assets/images/heroright1.webp') }}"
+                    <img src="{{ asset('assets/images/heroright1-800.webp') }}"
+                         srcset="{{ asset('assets/images/heroright1-360.webp') }} 360w, {{ asset('assets/images/heroright1-480.webp') }} 480w, {{ asset('assets/images/heroright1-600.webp') }} 600w, {{ asset('assets/images/heroright1-800.webp') }} 800w, {{ asset('assets/images/heroright1.webp') }} 1536w"
+                         sizes="(max-width: 640px) calc(85vw - 34px), (max-width: 1024px) 60vw, 600px"
                          alt="Anprix Solutions - Website Development Company"
-                         width="680" height="500" fetchpriority="high"
+                         width="680" height="453" fetchpriority="high" decoding="async"
                          class="w-full max-w-[85%] sm:max-w-[80%] md:max-w-[70%] lg:max-w-[85%] xl:max-w-[680px] mx-auto animate-float">
                 </div>
 
@@ -779,26 +781,26 @@
             <div class="flex items-center justify-center gap-4 mt-10 md:mt-12">
 
                 <!-- Prev -->
-                <button type="button" id="index-testimonial-prev"
+                <button type="button" id="index-testimonial-prev" aria-label="Previous testimonial"
                         class="w-10 h-10 rounded-full glass-card border border-white/10 flex items-center justify-center text-white/60 hover:text-[#00ffb3] hover:border-[#00ffb3]/30">
-                    <i class="fas fa-chevron-left text-xs"></i>
+                    <i class="fas fa-chevron-left text-xs" aria-hidden="true"></i>
                 </button>
 
                 <!-- Dots -->
-                <div class="flex items-center gap-2">
+                <div class="flex items-center gap-4">
                     @foreach($testimonials as $index => $t)
                     <button type="button"
-                            class="index-testimonial-dot w-2.5 h-2.5 rounded-full transition-all duration-300 {{ $index === 0 ? 'w-7' : 'bg-white/20 hover:bg-white/40' }}"
-                            data-index="{{ $index }}"
+                            class="index-testimonial-dot w-2.5 h-2.5 rounded-full transition-all duration-300 {{ $index === 0 ? 'w-8' : 'bg-white/20 hover:bg-white/40' }}"
+                            data-index="{{ $index }}" aria-label="Show testimonial {{ $index + 1 }}"
                             style="{{ $index === 0 ? 'background:' . $t->star_color : '' }}">
                     </button>
                     @endforeach
                 </div>
 
                 <!-- Next -->
-                <button type="button" id="index-testimonial-next"
+                <button type="button" id="index-testimonial-next" aria-label="Next testimonial"
                         class="w-10 h-10 rounded-full glass-card border border-white/10 flex items-center justify-center text-white/60 hover:text-[#00ffb3] hover:border-[#00ffb3]/30">
-                    <i class="fas fa-chevron-right text-xs"></i>
+                    <i class="fas fa-chevron-right text-xs" aria-hidden="true"></i>
                 </button>
 
             </div>

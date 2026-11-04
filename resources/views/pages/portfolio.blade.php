@@ -156,10 +156,10 @@
             <div class="portfolio-card glass-card rounded-[24px] md:rounded-[35px] overflow-hidden group transition-transform hover:-translate-y-1"
                 data-category="{{ $item->category }}" data-id="{{ $item->id }}">
 
-                <div class="relative h-[220px] sm:h-[260px] md:h-[320px] overflow-hidden">
-                    <img src="{{ $item->image ? (str_starts_with($item->image, 'http') ? $item->image : asset('storage/' . $item->image)) : asset('assets/images/portfolio.png') }}"
-                        class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                        alt="{{ $item->title }}" loading="lazy">
+                <div class="relative aspect-[3/2] overflow-hidden">
+                    <img src="{{ ! $item->image ? asset('assets/images/portfolio.png') : (str_starts_with($item->image, 'http') ? $item->image : (str_starts_with($item->image, 'assets/') ? asset($item->image) : asset('storage/' . $item->image))) }}"
+                        class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-110"
+                        alt="{{ $item->title }} – {{ $item->subtitle }}" loading="lazy" decoding="async">
 
                     <div class="absolute top-4 left-4 md:top-5 md:left-5">
                         <span class="{{ $item->type_color == 'green' ? 'bg-[#00ffb3]' : 'bg-[#00b7ff]' }} text-black text-xs sm:text-sm font-bold px-3 sm:px-4 py-1.5 sm:py-2 rounded-full shadow-lg">
@@ -198,11 +198,19 @@
                             <i class="fas fa-star text-yellow-500 text-xs sm:text-sm"></i>
                             <span>4.9 Rating</span>
                         </div>
-                        <a href="{{ route('contact') }}?project={{ $item->id }}"
+                        @if($item->link)
+                        <a href="{{ $item->link }}" target="_blank" rel="noopener"
                             class="{{ $item->type_color == 'green' ? 'green-text' : 'blue-text' }} font-semibold text-sm sm:text-base hover:underline inline-flex items-center gap-2 group/link">
-                            View Project
+                            Visit Website
+                            <i class="fas fa-arrow-up-right-from-square text-xs group-hover/link:translate-x-1 transition-transform"></i>
+                        </a>
+                        @else
+                        <a href="{{ route('contact') }}" data-open-inquiry data-service="Branding & Creative Services"
+                            class="{{ $item->type_color == 'green' ? 'green-text' : 'blue-text' }} font-semibold text-sm sm:text-base hover:underline inline-flex items-center gap-2 group/link">
+                            Get One Like This
                             <i class="fas fa-arrow-right group-hover/link:translate-x-1 transition-transform"></i>
                         </a>
+                        @endif
                     </div>
                 </div>
             </div>
@@ -217,6 +225,116 @@
         </div>
     </div>
 </section>
+
+<!-- META ADS CASE STUDIES -->
+@php($caseStudies = config('meta-case-studies', []))
+@if(count($caseStudies))
+<section id="meta-ads-results" class="py-16 md:py-24 section-border overflow-hidden relative">
+    <div class="absolute top-20 -left-32 w-80 h-80 bg-[#00ffb3]/5 blur-[140px] rounded-full pointer-events-none"></div>
+    <div class="absolute bottom-20 -right-32 w-80 h-80 bg-[#00b7ff]/5 blur-[140px] rounded-full pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 relative">
+        <div class="text-center max-w-3xl mx-auto mb-10 md:mb-14">
+            <p class="green-text uppercase tracking-[4px] font-semibold mb-4 text-sm"><i class="fab fa-meta mr-1"></i> Meta Ads Case Studies</p>
+            <h2 class="text-3xl sm:text-4xl md:text-5xl font-black leading-tight mb-5">
+                Real Campaigns. <span class="services-heading-gradient">Real Numbers.</span>
+            </h2>
+            <p class="text-gray-400 text-base md:text-lg leading-8">
+                These are real results from Facebook &amp; Instagram campaigns we've run for our clients, shown straight from Meta Ads Manager.
+                Gold loans, restaurants, clinics, fashion labels and more: here's what we did and what it brought in.
+            </p>
+        </div>
+
+        {{-- Totals across the case studies below --}}
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-5 mb-12 md:mb-16">
+            @foreach([
+                ['12,000+', 'Leads, calls & WhatsApp chats', 'green'],
+                ['1.9 Cr+', 'Ad impressions delivered', 'blue'],
+                ['₹4.8L+', 'Ad spend managed', 'green'],
+                ['15', 'Brands grown on Meta', 'blue'],
+            ] as [$value, $label, $color])
+                <div class="glass-card rounded-2xl md:rounded-3xl p-5 md:p-6 text-center">
+                    <p class="text-2xl sm:text-3xl md:text-4xl font-black {{ $color }}-text">{{ $value }}</p>
+                    <p class="text-gray-500 text-xs sm:text-sm mt-2">{{ $label }}</p>
+                </div>
+            @endforeach
+        </div>
+
+        <div class="space-y-6 md:space-y-8" id="caseStudyList">
+            @foreach($caseStudies as $i => $case)
+                @php($accent = $case['accent'] === 'blue' ? '#00b7ff' : '#00ffb3')
+                <article class="case-study glass-card rounded-[24px] md:rounded-[32px] overflow-hidden {{ $i >= 6 ? 'hidden' : '' }}" style="--accent: {{ $accent }}">
+                    <div class="grid lg:grid-cols-[1fr_1.1fr]">
+
+                        {{-- Story --}}
+                        <div class="p-6 sm:p-8 md:p-10 {{ $i % 2 ? 'lg:order-2' : '' }}">
+                            <div class="flex flex-wrap items-center gap-2 mb-4">
+                                <span class="text-black text-xs font-bold px-3 py-1.5 rounded-full" style="background: {{ $accent }}">{{ $case['industry'] }}</span>
+                                <span class="text-xs text-gray-400 px-3 py-1.5 rounded-full border border-white/10"><i class="fas fa-location-dot mr-1 no-animate"></i>{{ $case['location'] }}</span>
+                            </div>
+
+                            <p class="text-sm font-semibold uppercase tracking-[2px]" style="color: {{ $accent }}">{{ $case['client'] }}</p>
+                            <h3 class="text-xl sm:text-2xl md:text-[1.7rem] font-black leading-snug mt-2 mb-5">{{ $case['headline'] }}</h3>
+
+                            <div class="space-y-4 text-sm md:text-[15px] leading-7 text-gray-400">
+                                <p><span class="font-semibold text-white">The challenge:</span> {{ $case['challenge'] }}</p>
+                                <p><span class="font-semibold text-white">What we did:</span> {{ $case['approach'] }}</p>
+                                <p><span class="font-semibold text-white">The result:</span> {{ $case['result'] }}</p>
+                            </div>
+                        </div>
+
+                        {{-- Proof --}}
+                        <div class="p-6 sm:p-8 md:p-10 bg-white/[0.02] border-t lg:border-t-0 {{ $i % 2 ? 'lg:border-r' : 'lg:border-l' }} border-white/5 flex flex-col justify-center gap-5">
+                            <div class="grid grid-cols-3 gap-2 sm:gap-3">
+                                @foreach($case['stats'] as $stat)
+                                    <div class="rounded-2xl bg-black/40 border border-white/5 p-3 sm:p-4 text-center">
+                                        <p class="text-lg sm:text-2xl font-black" style="color: {{ $accent }}">{{ $stat['value'] }}</p>
+                                        <p class="text-[10px] sm:text-xs text-gray-500 mt-1 leading-tight">{{ $stat['label'] }}</p>
+                                    </div>
+                                @endforeach
+                            </div>
+
+                            @foreach($case['images'] as $image)
+                                <button type="button" class="case-shot group relative block w-full rounded-xl overflow-hidden border border-white/10 bg-white text-left"
+                                        data-full="{{ asset('assets/images/portfolio/meta-ads/' . $image) }}"
+                                        aria-label="Enlarge Meta Ads Manager screenshot for {{ $case['client'] }}">
+                                    <img src="{{ asset('assets/images/portfolio/meta-ads/' . $image) }}" alt="Meta Ads Manager results for {{ $case['client'] }}"
+                                         loading="lazy" decoding="async" width="1200" height="280" class="w-full h-auto">
+                                    <span class="absolute inset-0 bg-black/0 group-hover:bg-black/50 transition-colors flex items-center justify-center">
+                                        <span class="opacity-0 group-hover:opacity-100 transition-opacity btn-primary px-4 py-2 rounded-full text-xs"><i class="fas fa-expand mr-1 no-animate"></i> View full screenshot</span>
+                                    </span>
+                                </button>
+                            @endforeach
+                            <p class="text-[11px] text-gray-500 flex items-center gap-1.5"><i class="fas fa-circle-check text-[#00ffb3] no-animate"></i> Live data from Meta Ads Manager · account IDs hidden</p>
+                        </div>
+                    </div>
+                </article>
+            @endforeach
+        </div>
+
+        @if(count($caseStudies) > 6)
+            <div class="text-center mt-10 md:mt-12">
+                <button type="button" id="caseStudyMore" class="border border-white/10 hover:border-[#00ffb3] hover:text-[#00ffb3] px-6 md:px-8 py-3.5 rounded-2xl text-base inline-flex items-center gap-2 transition">
+                    Show {{ count($caseStudies) - 6 }} More Case Studies <i class="fas fa-arrow-down no-animate"></i>
+                </button>
+            </div>
+        @endif
+
+        <div class="text-center mt-10">
+            <a href="{{ route('advertising') }}" data-open-inquiry data-service="Advertising Services"
+               class="btn-primary px-8 py-4 rounded-2xl text-base md:text-lg inline-flex items-center gap-2">
+                <i class="fas fa-rocket"></i> Get Results Like These
+            </a>
+        </div>
+    </div>
+</section>
+
+{{-- Screenshot lightbox --}}
+<div id="caseLightbox" class="fixed inset-0 z-[9995] hidden items-center justify-center bg-black/90 p-4" role="dialog" aria-modal="true" aria-label="Screenshot preview">
+    <button type="button" class="absolute top-4 right-4 w-10 h-10 rounded-full btn-primary" data-close-lightbox aria-label="Close"><i class="fas fa-times no-animate"></i></button>
+    <img src="" alt="" class="max-w-full max-h-[90vh] rounded-xl bg-white">
+</div>
+@endif
 
 <!-- Portfolio Stats Section -->
 <section class="py-12 md:py-16 section-border overflow-hidden">
@@ -274,4 +392,45 @@
         </div>
     </div>
 </section>
+@endsection
+
+@section('scripts')
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    var more = document.getElementById('caseStudyMore');
+    if (more) {
+        more.addEventListener('click', function () {
+            document.querySelectorAll('#caseStudyList .case-study.hidden').forEach(function (el) { el.classList.remove('hidden'); });
+            more.parentElement.remove();
+        });
+    }
+
+    var box = document.getElementById('caseLightbox');
+    if (!box) return;
+    var img = box.querySelector('img');
+
+    function closeBox() {
+        box.classList.add('hidden');
+        box.classList.remove('flex');
+        document.body.style.overflow = '';
+    }
+
+    document.querySelectorAll('.case-shot').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            img.src = btn.dataset.full;
+            img.alt = btn.querySelector('img').alt;
+            box.classList.remove('hidden');
+            box.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        });
+    });
+
+    box.addEventListener('click', function (e) {
+        if (e.target === box || e.target.closest('[data-close-lightbox]')) closeBox();
+    });
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !box.classList.contains('hidden')) closeBox();
+    });
+});
+</script>
 @endsection

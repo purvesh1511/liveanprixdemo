@@ -14,36 +14,29 @@
     <link rel="icon" type="image/png" href="{{ asset('assets/images/favicon.png') }}">
     <link rel="apple-touch-icon" href="{{ asset('assets/images/apple-touch-icon.png') }}">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="preload" as="image" href="{{ asset('assets/images/anprix-logo-100.webp') }}" imagesrcset="{{ asset('assets/images/anprix-logo-100.webp') }} 1x, {{ asset('assets/images/anprix-logo-200.webp') }} 2x">
 
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" media="print" onload="this.media='all'" loading="lazy">
+    {{-- Self-hosted Inter (variable, latin): preloaded so it is usually ready by first paint; swap keeps the brand font on first visits --}}
+    <link rel="preload" as="font" type="font/woff2" href="{{ asset('assets/fonts/inter-latin-var.woff2') }}" crossorigin>
+    <style>
+        @font-face{font-family:"Inter";font-style:normal;font-weight:300 900;font-display:swap;src:url({{ asset('assets/fonts/inter-latin-var.woff2') }}) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+    </style>
 
-    <link rel="stylesheet" href="{{ asset('assets/css/style.min.css') }}">
+    {{-- Icon font, loaded without blocking render --}}
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" media="print" onload="this.media='all'">
+    <noscript>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    </noscript>
+    {{-- Re-declare Font Awesome faces with font-display:swap (the CDN CSS uses block) --}}
+    <style>
+        @font-face{font-family:"Font Awesome 6 Free";font-style:normal;font-weight:900;font-display:swap;src:url(https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/webfonts/fa-solid-900.woff2) format("woff2")}
+        @font-face{font-family:"Font Awesome 6 Free";font-style:normal;font-weight:400;font-display:swap;src:url(https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/webfonts/fa-regular-400.woff2) format("woff2")}
+        @font-face{font-family:"Font Awesome 6 Brands";font-style:normal;font-weight:400;font-display:swap;src:url(https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/webfonts/fa-brands-400.woff2) format("woff2")}
+    </style>
 
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        'inter': ['Inter', 'sans-serif'],
-                    },
-                    colors: {
-                        'anprix': {
-                            'primary': '#00ffb3',
-                            'dark': '#050505',
-                            'darker': '#0a0a0a',
-                            'card': '#111111',
-                            'border': '#1a1a1a',
-                            'muted': '#888888',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+    {{-- style.min.css + precompiled Tailwind (npm run build:css), inlined so no CSS request blocks first paint --}}
+    <style>{!! file_get_contents(public_path('assets/css/tailwind.min.css')) !!}</style>
 
     {{-- JSON-LD: Organization --}}
     <script type="application/ld+json">
@@ -187,7 +180,7 @@
 
                 {{-- Logo --}}
                 <a href="{{ route('home') }}" class="flex items-center gap-3 group">
-                    <img src="{{ asset('assets/images/anprix-logo.webp') }}" alt="{{ config('anprix.name') }}" class="h-10 w-auto" loading="eager">
+                    <img src="{{ asset('assets/images/anprix-logo-100.webp') }}" srcset="{{ asset('assets/images/anprix-logo-100.webp') }} 1x, {{ asset('assets/images/anprix-logo-200.webp') }} 2x" alt="{{ config('anprix.name') }}" width="100" height="40" class="h-10 w-auto" fetchpriority="high">
                     <!-- <span class="text-xl font-bold tracking-tight group-hover:text-anprix-primary transition-colors">
                         {{ config('anprix.name') }}
                     </span> --> 
@@ -460,10 +453,10 @@
                 {{-- Mobile Menu Header --}}
                 <div class="flex items-center justify-between mb-8">
                     <a href="{{ route('home') }}" class="flex items-center gap-2">
-                        <img src="{{ asset('assets/images/anprix-logo.webp') }}" alt="{{ config('anprix.name') }}" class="h-8 w-auto">
+                        <img src="{{ asset('assets/images/anprix-logo-100.webp') }}" srcset="{{ asset('assets/images/anprix-logo-100.webp') }} 1x, {{ asset('assets/images/anprix-logo-200.webp') }} 2x" alt="{{ config('anprix.name') }}" width="100" height="40" class="h-8 w-auto" loading="lazy">
                         <!-- <span class="font-bold">{{ config('anprix.name') }}</span> -->
                     </a>
-                    <button id="mobile-menu-close" class="w-10 h-10 flex items-center justify-center rounded-lg text-gray-400 hover:text-white hover:bg-white/10 transition-colors">
+                    <button id="mobile-menu-close" aria-label="Close menu" class="w-10 h-10 flex items-center justify-center rounded-lg text-gray-400 hover:text-white hover:bg-white/10 transition-colors">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
                         </svg>
@@ -588,7 +581,7 @@
                 {{-- Column 1: About --}}
                 <div>
                     <a href="{{ route('home') }}" class="flex items-center gap-3 mb-6">
-                        <img src="{{ asset('assets/images/anprix-logo.webp') }}" alt="{{ config('anprix.name') }}" class="h-9 w-auto">
+                        <img src="{{ asset('assets/images/anprix-logo-100.webp') }}" srcset="{{ asset('assets/images/anprix-logo-100.webp') }} 1x, {{ asset('assets/images/anprix-logo-200.webp') }} 2x" alt="" width="100" height="40" class="h-9 w-auto" loading="lazy">
                         <span class="text-lg font-bold">{{ config('anprix.name') }}</span>
                     </a>
                     <p class="text-gray-400 text-sm leading-relaxed mb-6">
@@ -698,10 +691,10 @@
                     <h4 class="text-sm font-bold text-white mb-3">Newsletter</h4>
                     <form id="newsletter-form" action="{{ route('newsletter.subscribe') }}" method="POST" class="flex gap-2">
                         @csrf
-                        <input type="email" name="email" placeholder="Your email" required
+                        <input type="email" name="email" placeholder="Your email" aria-label="Your email" required
                                class="flex-1 px-4 py-2.5 bg-white/5 border border-anprix-border rounded-lg text-sm text-white placeholder-gray-500 focus:outline-none focus:border-anprix-primary/50 transition-colors">
-                        <button type="submit" class="px-4 py-2.5 bg-anprix-primary text-anprix-dark rounded-lg text-sm font-bold hover:bg-anprix-primary/90 transition-colors shrink-0">
-                            <i class="fas fa-paper-plane"></i>
+                        <button type="submit" aria-label="Subscribe to newsletter" class="px-4 py-2.5 bg-anprix-primary text-anprix-dark rounded-lg text-sm font-bold hover:bg-anprix-primary/90 transition-colors shrink-0">
+                            <i class="fas fa-paper-plane" aria-hidden="true"></i>
                         </button>
                     </form>
                 </div>
@@ -730,11 +723,13 @@
         </span>
     </a>
 
+    @include('components.inquiry-popup')
+
     {{-- ============================================================ --}}
     {{-- SCRIPTS --}}
     {{-- ============================================================ --}}
-    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
-    <script src="{{ asset('assets/js/ajax-forms.js') }}"></script>
+    <script defer src="{{ asset('assets/js/ajax-forms.js') }}?v={{ filemtime(public_path('assets/js/ajax-forms.js')) }}"></script>
+    <script defer src="{{ asset('assets/js/inquiry-popup.js') }}?v={{ filemtime(public_path('assets/js/inquiry-popup.js')) }}"></script>
 
     <script>
     document.addEventListener('DOMContentLoaded', function() {
