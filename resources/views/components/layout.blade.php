@@ -210,7 +210,7 @@
                         {{-- Mega Menu Dropdown --}}
                         <div class="absolute top-full left-1/2 -translate-x-1/2 pt-4 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300">
                             <div class="bg-anprix-card border border-anprix-border rounded-2xl p-8 w-[820px] shadow-2xl shadow-black/40">
-                                <div class="grid grid-cols-4 gap-8">
+                                <div class="grid grid-cols-3 gap-8">
 
                                     {{-- Column: Development --}}
                                     <div>
@@ -259,9 +259,9 @@
                                         </ul>
                                     </div>
 
-                                    {{-- Column: SEO --}}
+                                    {{-- Column: SEO & Marketing --}}
                                     <div>
-                                        <h3 class="text-xs font-bold uppercase tracking-wider text-anprix-primary mb-4">SEO</h3>
+                                        <h3 class="text-xs font-bold uppercase tracking-wider text-anprix-primary mb-4">SEO & Marketing</h3>
                                         <ul class="space-y-2.5">
                                             <li>
                                                 <a href="{{ route('seo') }}" class="flex items-center gap-3 text-sm text-gray-400 hover:text-white transition-colors group/item">
@@ -271,45 +271,6 @@
                                                     SEO Services
                                                 </a>
                                             </li>
-                                            <li>
-                                                <a href="{{ route('seo') }}#local-seo" class="flex items-center gap-3 text-sm text-gray-400 hover:text-white transition-colors group/item">
-                                                    <span class="w-8 h-8 rounded-lg bg-green-500/10 flex items-center justify-center group-hover/item:bg-green-500/20 transition-colors">
-                                                        <i class="fas fa-map-marker-alt text-green-400 text-xs"></i>
-                                                    </span>
-                                                    Local SEO
-                                                </a>
-                                            </li>
-                                            <li>
-                                                <a href="{{ route('seo') }}#technical-seo" class="flex items-center gap-3 text-sm text-gray-400 hover:text-white transition-colors group/item">
-                                                    <span class="w-8 h-8 rounded-lg bg-green-500/10 flex items-center justify-center group-hover/item:bg-green-500/20 transition-colors">
-                                                        <i class="fas fa-wrench text-green-400 text-xs"></i>
-                                                    </span>
-                                                    Technical SEO
-                                                </a>
-                                            </li>
-                                            <li>
-                                                <a href="{{ route('seo') }}#on-page-seo" class="flex items-center gap-3 text-sm text-gray-400 hover:text-white transition-colors group/item">
-                                                    <span class="w-8 h-8 rounded-lg bg-green-500/10 flex items-center justify-center group-hover/item:bg-green-500/20 transition-colors">
-                                                        <i class="fas fa-file-alt text-green-400 text-xs"></i>
-                                                    </span>
-                                                    On-Page SEO
-                                                </a>
-                                            </li>
-                                            <li>
-                                                <a href="{{ route('seo') }}#link-building" class="flex items-center gap-3 text-sm text-gray-400 hover:text-white transition-colors group/item">
-                                                    <span class="w-8 h-8 rounded-lg bg-green-500/10 flex items-center justify-center group-hover/item:bg-green-500/20 transition-colors">
-                                                        <i class="fas fa-link text-green-400 text-xs"></i>
-                                                    </span>
-                                                    Link Building
-                                                </a>
-                                            </li>
-                                        </ul>
-                                    </div>
-
-                                    {{-- Column: Marketing --}}
-                                    <div>
-                                        <h3 class="text-xs font-bold uppercase tracking-wider text-anprix-primary mb-4">Marketing</h3>
-                                        <ul class="space-y-2.5">
                                             <li>
                                                 <a href="{{ route('digital-marketing') }}" class="flex items-center gap-3 text-sm text-gray-400 hover:text-white transition-colors group/item">
                                                     <span class="w-8 h-8 rounded-lg bg-purple-500/10 flex items-center justify-center group-hover/item:bg-purple-500/20 transition-colors">
@@ -334,22 +295,6 @@
                                                     Advertising
                                                 </a>
                                             </li>
-                                            <li>
-                                                <a href="{{ route('digital-marketing') }}#ppc" class="flex items-center gap-3 text-sm text-gray-400 hover:text-white transition-colors group/item">
-                                                    <span class="w-8 h-8 rounded-lg bg-purple-500/10 flex items-center justify-center group-hover/item:bg-purple-500/20 transition-colors">
-                                                        <i class="fas fa-mouse-pointer text-purple-400 text-xs"></i>
-                                                    </span>
-                                                    PPC Management
-                                                </a>
-                                            </li>
-                                            <li>
-                                                <a href="{{ route('digital-marketing') }}#email" class="flex items-center gap-3 text-sm text-gray-400 hover:text-white transition-colors group/item">
-                                                    <span class="w-8 h-8 rounded-lg bg-purple-500/10 flex items-center justify-center group-hover/item:bg-purple-500/20 transition-colors">
-                                                        <i class="fas fa-envelope text-purple-400 text-xs"></i>
-                                                    </span>
-                                                    Email Marketing
-                                                </a>
-                                            </li>
                                         </ul>
                                     </div>
 
@@ -366,27 +311,11 @@
                                                 </a>
                                             </li>
                                             <li>
-                                                <a href="{{ route('branding-creative') }}#logo" class="flex items-center gap-3 text-sm text-gray-400 hover:text-white transition-colors group/item">
-                                                    <span class="w-8 h-8 rounded-lg bg-amber-500/10 flex items-center justify-center group-hover/item:bg-amber-500/20 transition-colors">
-                                                        <i class="fas fa-feather-alt text-amber-400 text-xs"></i>
-                                                    </span>
-                                                    Logo Design
-                                                </a>
-                                            </li>
-                                            <li>
                                                 <a href="{{ route('branding-creative') }}#graphic" class="flex items-center gap-3 text-sm text-gray-400 hover:text-white transition-colors group/item">
                                                     <span class="w-8 h-8 rounded-lg bg-amber-500/10 flex items-center justify-center group-hover/item:bg-amber-500/20 transition-colors">
                                                         <i class="fas fa-image text-amber-400 text-xs"></i>
                                                     </span>
                                                     Graphic Design
-                                                </a>
-                                            </li>
-                                            <li>
-                                                <a href="{{ route('branding-creative') }}#ui-ux" class="flex items-center gap-3 text-sm text-gray-400 hover:text-white transition-colors group/item">
-                                                    <span class="w-8 h-8 rounded-lg bg-amber-500/10 flex items-center justify-center group-hover/item:bg-amber-500/20 transition-colors">
-                                                        <i class="fas fa-object-group text-amber-400 text-xs"></i>
-                                                    </span>
-                                                    UI/UX Design
                                                 </a>
                                             </li>
                                         </ul>
@@ -491,12 +420,9 @@
                             <a href="{{ route('website-redesign') }}" class="block px-4 py-2 rounded-lg text-sm text-gray-400 hover:text-white hover:bg-white/5 transition-colors">Website Redesign</a>
                             <a href="{{ route('cms-development') }}" class="block px-4 py-2 rounded-lg text-sm text-gray-400 hover:text-white hover:bg-white/5 transition-colors">CMS Development</a>
 
-                            {{-- SEO --}}
-                            <p class="px-4 py-1 text-xs font-bold uppercase tracking-wider text-green-400 mt-3">SEO</p>
+                            {{-- SEO & Marketing --}}
+                            <p class="px-4 py-1 text-xs font-bold uppercase tracking-wider text-green-400 mt-3">SEO & Marketing</p>
                             <a href="{{ route('seo') }}" class="block px-4 py-2 rounded-lg text-sm text-gray-400 hover:text-white hover:bg-white/5 transition-colors">SEO Services</a>
-
-                            {{-- Marketing --}}
-                            <p class="px-4 py-1 text-xs font-bold uppercase tracking-wider text-purple-400 mt-3">Marketing</p>
                             <a href="{{ route('digital-marketing') }}" class="block px-4 py-2 rounded-lg text-sm text-gray-400 hover:text-white hover:bg-white/5 transition-colors">Digital Marketing</a>
                             <a href="{{ route('social-media-marketing') }}" class="block px-4 py-2 rounded-lg text-sm text-gray-400 hover:text-white hover:bg-white/5 transition-colors">Social Media Marketing</a>
                             <a href="{{ route('advertising') }}" class="block px-4 py-2 rounded-lg text-sm text-gray-400 hover:text-white hover:bg-white/5 transition-colors">Advertising</a>

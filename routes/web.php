@@ -14,16 +14,16 @@ use Illuminate\Support\Facades\Artisan;
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/about', [PageController::class, 'about'])->name('about');
 Route::get('/services', [PageController::class, 'services'])->name('services');
-Route::get('/website-development', [PageController::class, 'websiteDevelopment'])->name('website-development');
-Route::get('/wordpress-development', [PageController::class, 'wordpressDevelopment'])->name('wordpress-development');
-Route::get('/ecommerce-development', [PageController::class, 'ecommerceDevelopment'])->name('ecommerce-development');
-Route::get('/website-redesign', [PageController::class, 'websiteRedesign'])->name('website-redesign');
-Route::get('/cms-development', [PageController::class, 'cmsDevelopment'])->name('cms-development');
-Route::get('/seo', [PageController::class, 'seo'])->name('seo');
-Route::get('/digital-marketing', [PageController::class, 'digitalMarketing'])->name('digital-marketing');
-Route::get('/social-media-marketing', [PageController::class, 'socialMediaMarketing'])->name('social-media-marketing');
-Route::get('/advertising', [PageController::class, 'advertising'])->name('advertising');
-Route::get('/branding-creative', [PageController::class, 'brandingCreative'])->name('branding-creative');
+Route::get('/website-development-company', [PageController::class, 'websiteDevelopment'])->name('website-development');
+Route::get('/wordpress-development-company', [PageController::class, 'wordpressDevelopment'])->name('wordpress-development');
+Route::get('/ecommerce-development-company', [PageController::class, 'ecommerceDevelopment'])->name('ecommerce-development');
+Route::get('/website-redesign-services', [PageController::class, 'websiteRedesign'])->name('website-redesign');
+Route::get('/cms-development-company', [PageController::class, 'cmsDevelopment'])->name('cms-development');
+Route::get('/seo-company', [PageController::class, 'seo'])->name('seo');
+Route::get('/digital-marketing-agency', [PageController::class, 'digitalMarketing'])->name('digital-marketing');
+Route::get('/social-media-marketing-agency', [PageController::class, 'socialMediaMarketing'])->name('social-media-marketing');
+Route::get('/advertising-agency', [PageController::class, 'advertising'])->name('advertising');
+Route::get('/branding-agency', [PageController::class, 'brandingCreative'])->name('branding-creative');
 Route::get('/portfolio', [PageController::class, 'portfolio'])->name('portfolio');
 Route::get('/team', [PageController::class, 'team'])->name('team');
 Route::get('/contact', [PageController::class, 'contact'])->name('contact');
@@ -37,6 +37,18 @@ Route::get('/blog/{slug}', [BlogController::class, 'show'])->name('blog.show');
 Route::post('/contact/submit', [FormController::class, 'contactSubmit'])->name('contact.submit');
 Route::post('/hire/submit', [FormController::class, 'hireSubmit'])->name('hire.submit');
 Route::post('/newsletter/subscribe', [FormController::class, 'newsletterSubscribe'])->name('newsletter.subscribe');
+
+// URL redirects for SEO changes
+Route::permanentRedirect('/website-development', '/website-development-company');
+Route::permanentRedirect('/wordpress-development', '/wordpress-development-company');
+Route::permanentRedirect('/ecommerce-development', '/ecommerce-development-company');
+Route::permanentRedirect('/website-redesign', '/website-redesign-services');
+Route::permanentRedirect('/cms-development', '/cms-development-company');
+Route::permanentRedirect('/seo', '/seo-company');
+Route::permanentRedirect('/digital-marketing', '/digital-marketing-agency');
+Route::permanentRedirect('/social-media-marketing', '/social-media-marketing-agency');
+Route::permanentRedirect('/advertising', '/advertising-agency');
+Route::permanentRedirect('/branding-creative', '/branding-agency');
 
 // Leftovers from the old WordPress site
 Route::permanentRedirect('/feed', config('anprix.url') . '/blog');

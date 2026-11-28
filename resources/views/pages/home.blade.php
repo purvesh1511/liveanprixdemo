@@ -33,22 +33,18 @@
             <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card mb-6 lg:mb-8 mx-auto lg:mx-0">
                 <span class="w-2 h-2 rounded-full bg-[#00ffb3]"></span>
                 <span class="text-xs sm:text-sm text-gray-300">
-                    Top Website Design & Development Company in Ahmedabad
+                    Best Website Design Company in Ahmedabad | Anprix Solutions
                 </span>
             </div>
 
             <!-- H1 -->
             <h1 class="text-xl sm:text-3xl md:text-4xl lg:text-5xl font-black leading-tight mb-6 lg:mb-8">
-                Build Websites.
-                <span class="green-text">Rank on Google.</span>
-                <span class="blue-text">Generate More Leads.</span>
+                Website Design Company in Ahmedabad | Anprix Solutions
             </h1>
 
             <!-- Description -->
             <p class="text-gray-400 text-base sm:text-lg leading-8 sm:leading-9 mb-8 lg:mb-10 max-w-2xl mx-auto lg:mx-0">
-                Anprix Solutions is a leading website development, SEO, and digital marketing company in Ahmedabad, India.
-                We build custom websites, Shopify stores, and Laravel web applications, then optimize them with
-                technical SEO, Google Ads, and social media marketing to drive traffic, leads, and revenue.
+                Custom Website Design & Development Solutions
             </p>
 
             <!-- Service Tags -->
@@ -163,14 +159,11 @@
 
         <div class="text-center mb-14 md:mb-20 fade-in-up">
             <p class="green-text font-semibold tracking-[0.25em] uppercase mb-4 text-sm">
-                RECENT RESULTS
+                OUR SERVICES
             </p>
             <h2 class="text-xl sm:text-3xl md:text-4xl font-black mb-6 leading-tight">
-                Real Projects, <span class="green-text">Real Growth</span>
+                Custom Website Design & Development Solutions
             </h2>
-            <p class="max-w-3xl mx-auto text-gray-400 text-base md:text-lg leading-8">
-                Here are some measurable results we've delivered for our clients through strategic digital solutions.
-            </p>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 md:gap-6">

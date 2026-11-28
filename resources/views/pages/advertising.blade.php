@@ -23,17 +23,11 @@
         <div class="max-w-4xl">
 
             <p class="uppercase tracking-[4px] md:tracking-[5px] text-[#00ffb3] font-semibold mb-5 md:mb-6 text-xs sm:text-sm">
-                Advertising Services
+                Advertising & Branding Agency
             </p>
 
             <h1 class="text-xl sm:text-4xl lg:text-5xl font-black leading-tight lg:leading-[1.05] mb-8 md:mb-10">
-
-                Data-Driven
-                <span class="green-text block sm:inline">
-                    Ad Campaigns
-                </span>
-                That Deliver ROI
-
+                Top Advertising & Branding Agency in Ahmedabad
             </h1>
 
             <p class="text-base sm:text-lg md:text-xl text-gray-400 leading-8 md:leading-10 max-w-3xl">

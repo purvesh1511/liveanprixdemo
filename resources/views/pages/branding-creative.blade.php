@@ -23,21 +23,15 @@
         <div class="max-w-4xl">
 
             <p class="uppercase tracking-[4px] md:tracking-[5px] text-[#00ffb3] font-semibold mb-5 md:mb-6 text-xs sm:text-sm">
-                Branding & Creative
+                Branding Agency
             </p>
 
             <h1 class="text-xl sm:text-4xl lg:text-5xl font-black leading-tight lg:leading-[1.05] mb-8 md:mb-10">
-
-                Build an
-                <span class="green-text block sm:inline">
-                    Unforgettable Brand
-                </span>
-
+                Best Branding Agency in Ahmedabad for Business Growth
             </h1>
 
             <p class="text-base sm:text-lg md:text-xl text-gray-400 leading-8 md:leading-10 max-w-3xl">
-
-                Anprix offers comprehensive branding and creative services — logo design, brand identity, visual storytelling, packaging, and creative strategy — to help your business stand out and connect with your audience.
+                Build a Powerful Brand Identity That Attracts More Customers
 
             </p>
 
@@ -93,15 +87,15 @@
             <div class="space-y-6 order-1 lg:order-2">
 
                 <p class="green-text uppercase tracking-[4px] font-semibold text-sm">
-                    Logo & Brand Identity
+                    Branding Services
                 </p>
 
                 <h2 class="text-xl sm:text-3xl md:text-4xl font-black leading-tight">
-                    Your Brand <span class="green-text">Identity</span>
+                    Build a Powerful Brand Identity That Attracts More Customers
                 </h2>
 
                 <p class="text-gray-400 text-base md:text-lg leading-8 md:leading-9">
-                    We craft distinctive brand identities — logos, color schemes, typography, and guidelines — that communicate your values and leave a lasting impression.
+                    Creative Graphic Design Solutions That Make Your Brand Stand Out
                 </p>
 
                 <div class="flex flex-wrap gap-4">
@@ -350,15 +344,15 @@
         <div class="text-center mb-14 md:mb-20">
 
             <p class="green-text uppercase tracking-[4px] font-semibold mb-5 text-sm">
-                WHY CHOOSE BRANDING
+                Graphic Design
             </p>
 
             <h2 class="text-xl sm:text-3xl md:text-4xl font-black mb-6 md:mb-8 leading-tight">
-                Benefits of Strong Branding
+                Best Graphic Design Company in Ahmedabad for Your Business
             </h2>
 
             <p class="text-gray-400 text-base md:text-lg max-w-3xl mx-auto leading-8 md:leading-9">
-                A strong brand differentiates you from competitors, builds trust with customers, and creates lasting emotional connections.
+                Creative Graphic Design Solutions That Make Your Brand Stand Out
             </p>
 
         </div>
