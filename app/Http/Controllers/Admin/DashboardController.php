@@ -1,31 +1,22 @@
 <?php
+
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\ContactInquiry;
-use App\Models\HireInquiry;
-use App\Models\NewsletterSubscriber;
-use App\Models\Service;
-use App\Models\Portfolio;
-use App\Models\TeamMember;
-use App\Models\BlogPost;
+use App\Services\Dashboard\DashboardServiceInterface;
+use Illuminate\View\View;
 
 class DashboardController extends Controller
 {
-    public function index()
-    {
-        $stats = [
-            'total_inquiries' => ContactInquiry::count() + HireInquiry::count(),
-            'unread_inquiries' => ContactInquiry::where('is_read', false)->count() + HireInquiry::where('is_read', false)->count(),
-            'subscribers' => NewsletterSubscriber::where('is_active', true)->count(),
-            'services' => Service::count(),
-            'portfolios' => Portfolio::count(),
-            'team_members' => TeamMember::count(),
-            'blog_posts' => BlogPost::count(),
-        ];
+    public function __construct(
+        protected DashboardServiceInterface $dashboardService
+    ) {}
 
-        $recentInquiries = ContactInquiry::latest()->take(5)->get();
-        $recentHires = HireInquiry::latest()->take(5)->get();
+    public function index(): View
+    {
+        $stats = $this->dashboardService->getStats();
+        $recentInquiries = $this->dashboardService->getRecentContactInquiries();
+        $recentHires = $this->dashboardService->getRecentHireInquiries();
 
         return view('admin.dashboard', compact('stats', 'recentInquiries', 'recentHires'));
     }

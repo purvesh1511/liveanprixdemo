@@ -1,69 +1,88 @@
 <?php
+
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Faq\StoreFaqRequest;
+use App\Http\Requests\Faq\UpdateFaqRequest;
+use App\Http\Resources\Faq\FaqDataTableResource;
 use App\Models\Faq;
+use App\Services\Faq\FaqServiceInterface;
+use App\Support\DataTables\DataTableRequest;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\View\View;
 
 class FaqController extends Controller
 {
-    public function index()
+    public function __construct(
+        protected FaqServiceInterface $faqService
+    ) {}
+
+    public function index(): View
     {
-        $faqs = Faq::orderBy('sort_order')->get();
-        return view('admin.faqs.index', compact('faqs'));
+        $this->authorize('viewAny', Faq::class);
+
+        return view('admin.faqs.index');
     }
 
-    public function create()
+    public function data(Request $request): JsonResponse
     {
+        $this->authorize('viewAny', Faq::class);
+
+        $result = $this->faqService->getForDataTable(
+            DataTableRequest::fromRequest($request)
+        );
+
+        return response()->json([
+            'draw' => $result['draw'],
+            'recordsTotal' => $result['recordsTotal'],
+            'recordsFiltered' => $result['recordsFiltered'],
+            'data' => FaqDataTableResource::collection($result['models'])->resolve(),
+        ]);
+    }
+
+    public function create(): View
+    {
+        $this->authorize('create', Faq::class);
+
         return view('admin.faqs.create');
     }
 
-    public function store(Request $request)
+    public function store(StoreFaqRequest $request): RedirectResponse
     {
-        $validated = $request->validate([
-            'question' => 'required|string',
-            'answer' => 'required|string',
-            'page' => 'required|string|max:50',
-            'icon' => 'nullable|string|max:50',
-            'icon_color' => 'nullable|string|max:20',
-            'is_active' => 'boolean',
-            'sort_order' => 'integer',
-        ]);
+        $this->faqService->create($request->validated());
 
-        $validated['is_active'] = $request->boolean('is_active');
-
-        Faq::create($validated);
-
-        return redirect()->route('admin.faqs.index')->with('success', 'FAQ created successfully.');
+        return redirect()
+            ->route('admin.faqs.index')
+            ->with('success', 'FAQ created successfully.');
     }
 
-    public function edit(Faq $faq)
+    public function edit(Faq $faq): View
     {
+        $this->authorize('update', $faq);
+
         return view('admin.faqs.edit', compact('faq'));
     }
 
-    public function update(Request $request, Faq $faq)
+    public function update(UpdateFaqRequest $request, Faq $faq): RedirectResponse
     {
-        $validated = $request->validate([
-            'question' => 'required|string',
-            'answer' => 'required|string',
-            'page' => 'required|string|max:50',
-            'icon' => 'nullable|string|max:50',
-            'icon_color' => 'nullable|string|max:20',
-            'is_active' => 'boolean',
-            'sort_order' => 'integer',
-        ]);
+        $this->faqService->update($faq, $request->validated());
 
-        $validated['is_active'] = $request->boolean('is_active');
-
-        $faq->update($validated);
-
-        return redirect()->route('admin.faqs.index')->with('success', 'FAQ updated successfully.');
+        return redirect()
+            ->route('admin.faqs.index')
+            ->with('success', 'FAQ updated successfully.');
     }
 
-    public function destroy(Faq $faq)
+    public function destroy(Faq $faq): RedirectResponse
     {
-        $faq->delete();
-        return redirect()->route('admin.faqs.index')->with('success', 'FAQ deleted.');
+        $this->authorize('delete', $faq);
+
+        $this->faqService->delete($faq);
+
+        return redirect()
+            ->route('admin.faqs.index')
+            ->with('success', 'FAQ deleted.');
     }
 }

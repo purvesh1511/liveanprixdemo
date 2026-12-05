@@ -71,39 +71,49 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(fun
     Route::get('/', [\App\Http\Controllers\Admin\DashboardController::class, 'index'])->name('dashboard');
 
     // Services
+    Route::get('services/data', [\App\Http\Controllers\Admin\ServiceController::class, 'data'])->name('services.data');
     Route::resource('services', \App\Http\Controllers\Admin\ServiceController::class);
 
     // Portfolios
+    Route::get('portfolios/data', [\App\Http\Controllers\Admin\PortfolioController::class, 'data'])->name('portfolios.data');
     Route::resource('portfolios', \App\Http\Controllers\Admin\PortfolioController::class);
 
     // Team Members
+    Route::get('team/data', [\App\Http\Controllers\Admin\TeamController::class, 'data'])->name('team.data');
     Route::resource('team', \App\Http\Controllers\Admin\TeamController::class);
 
     // Testimonials
+    Route::get('testimonials/data', [\App\Http\Controllers\Admin\TestimonialController::class, 'data'])->name('testimonials.data');
     Route::resource('testimonials', \App\Http\Controllers\Admin\TestimonialController::class);
 
     // FAQs
+    Route::get('faqs/data', [\App\Http\Controllers\Admin\FaqController::class, 'data'])->name('faqs.data');
     Route::resource('faqs', \App\Http\Controllers\Admin\FaqController::class);
 
     // Blog Categories
+    Route::get('blog/categories/data', [\App\Http\Controllers\Admin\BlogCategoryController::class, 'data'])->name('blog-categories.data');
     Route::resource('blog/categories', \App\Http\Controllers\Admin\BlogCategoryController::class)->except(['show'])->names(['index' => 'blog-categories.index', 'create' => 'blog-categories.create', 'store' => 'blog-categories.store', 'edit' => 'blog-categories.edit', 'update' => 'blog-categories.update', 'destroy' => 'blog-categories.destroy']);
 
     // Blog Posts
+    Route::get('blog/data', [\App\Http\Controllers\Admin\BlogController::class, 'data'])->name('blog.data');
     Route::resource('blog', \App\Http\Controllers\Admin\BlogController::class);
 
     // Contact Inquiries
+    Route::get('contact-inquiries/data', [\App\Http\Controllers\Admin\ContactInquiryController::class, 'data'])->name('contact-inquiries.data');
     Route::get('contact-inquiries', [\App\Http\Controllers\Admin\ContactInquiryController::class, 'index'])->name('contact-inquiries.index');
     Route::get('contact-inquiries/{id}', [\App\Http\Controllers\Admin\ContactInquiryController::class, 'show'])->name('contact-inquiries.show');
     Route::patch('contact-inquiries/{id}/read', [\App\Http\Controllers\Admin\ContactInquiryController::class, 'markRead'])->name('contact-inquiries.read');
     Route::delete('contact-inquiries/{id}', [\App\Http\Controllers\Admin\ContactInquiryController::class, 'destroy'])->name('contact-inquiries.destroy');
 
     // Hire Inquiries
+    Route::get('hire-inquiries/data', [\App\Http\Controllers\Admin\HireInquiryController::class, 'data'])->name('hire-inquiries.data');
     Route::get('hire-inquiries', [\App\Http\Controllers\Admin\HireInquiryController::class, 'index'])->name('hire-inquiries.index');
     Route::get('hire-inquiries/{id}', [\App\Http\Controllers\Admin\HireInquiryController::class, 'show'])->name('hire-inquiries.show');
     Route::patch('hire-inquiries/{id}/read', [\App\Http\Controllers\Admin\HireInquiryController::class, 'markRead'])->name('hire-inquiries.read');
     Route::delete('hire-inquiries/{id}', [\App\Http\Controllers\Admin\HireInquiryController::class, 'destroy'])->name('hire-inquiries.destroy');
 
     // Subscribers
+    Route::get('subscribers/data', [\App\Http\Controllers\Admin\SubscriberController::class, 'data'])->name('subscribers.data');
     Route::get('subscribers', [\App\Http\Controllers\Admin\SubscriberController::class, 'index'])->name('subscribers.index');
     Route::delete('subscribers/{id}', [\App\Http\Controllers\Admin\SubscriberController::class, 'destroy'])->name('subscribers.destroy');
 

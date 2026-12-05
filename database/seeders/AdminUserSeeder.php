@@ -14,7 +14,7 @@ class AdminUserSeeder extends Seeder
             ['email' => 'info@anprix.com'],
             [
                 'name' => 'Admin',
-                'password' => Hash::make('password'),
+                'password' => Hash::make('Password@123'),
                 'is_admin' => true,
                 'email_verified_at' => now(),
             ]

@@ -1,95 +1,88 @@
 <?php
+
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Team\StoreTeamRequest;
+use App\Http\Requests\Team\UpdateTeamRequest;
+use App\Http\Resources\Team\TeamDataTableResource;
 use App\Models\TeamMember;
+use App\Services\Team\TeamServiceInterface;
+use App\Support\DataTables\DataTableRequest;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
+use Illuminate\View\View;
 
 class TeamController extends Controller
 {
-    public function index()
+    public function __construct(
+        protected TeamServiceInterface $teamService
+    ) {}
+
+    public function index(): View
     {
-        $teamMembers = TeamMember::orderBy('sort_order')->get();
-        return view('admin.team.index', compact('teamMembers'));
+        $this->authorize('viewAny', TeamMember::class);
+
+        return view('admin.team.index');
     }
 
-    public function create()
+    public function data(Request $request): JsonResponse
     {
+        $this->authorize('viewAny', TeamMember::class);
+
+        $result = $this->teamService->getForDataTable(
+            DataTableRequest::fromRequest($request)
+        );
+
+        return response()->json([
+            'draw' => $result['draw'],
+            'recordsTotal' => $result['recordsTotal'],
+            'recordsFiltered' => $result['recordsFiltered'],
+            'data' => TeamDataTableResource::collection($result['models'])->resolve(),
+        ]);
+    }
+
+    public function create(): View
+    {
+        $this->authorize('create', TeamMember::class);
+
         return view('admin.team.create');
     }
 
-    public function store(Request $request)
+    public function store(StoreTeamRequest $request): RedirectResponse
     {
-        $validated = $request->validate([
-            'name' => 'required|string|max:200',
-            'role' => 'required|string|max:200',
-            'role_color' => 'nullable|string|max:20',
-            'bio' => 'nullable|string',
-            'image' => 'nullable|file|mimes:jpeg,png,jpg,gif,webp|max:5048',
-            'experience' => 'nullable|string|max:50',
-            'skills' => 'nullable|array',
-            'social' => 'nullable|array',
-            'is_active' => 'boolean',
-            'sort_order' => 'integer',
-        ]);
+        $this->teamService->create($request->validated());
 
-        $validated['is_active'] = $request->boolean('is_active');
-        $validated['skills'] = $request->input('skills');
-        $validated['social'] = $request->input('social', []);
-
-        if ($request->hasFile('image')) {
-            $validated['image'] = $request->file('image')->store('team', 'public');
-        } else {
-            unset($validated['image']);
-        }
-
-        TeamMember::create($validated);
-
-        return redirect()->route('admin.team.index')->with('success', 'Team member created successfully.');
+        return redirect()
+            ->route('admin.team.index')
+            ->with('success', 'Team member created successfully.');
     }
 
-    public function edit(TeamMember $team)
+    public function edit(TeamMember $team): View
     {
+        $this->authorize('update', $team);
+
         return view('admin.team.edit', ['teamMember' => $team]);
     }
 
-    public function update(Request $request, TeamMember $team)
+    public function update(UpdateTeamRequest $request, TeamMember $team): RedirectResponse
     {
-        $validated = $request->validate([
-            'name' => 'required|string|max:200',
-            'role' => 'required|string|max:200',
-            'role_color' => 'nullable|string|max:20',
-            'bio' => 'nullable|string',
-            'image' => 'nullable|file|mimes:jpeg,png,jpg,gif,webp|max:5048',
-            'experience' => 'nullable|string|max:50',
-            'skills' => 'nullable|array',
-            'social' => 'nullable|array',
-            'is_active' => 'boolean',
-            'sort_order' => 'integer',
-        ]);
+        $this->teamService->update($team, $request->validated());
 
-        $validated['is_active'] = $request->boolean('is_active');
-        $validated['skills'] = $request->input('skills');
-        $validated['social'] = $request->input('social', []);
-
-        if ($request->hasFile('image')) {
-            if ($team->image && !str_starts_with($team->image, 'http') && Storage::disk('public')->exists($team->image)) {
-                Storage::disk('public')->delete($team->image);
-            }
-            $validated['image'] = $request->file('image')->store('team', 'public');
-        } else {
-            unset($validated['image']);
-        }
-
-        $team->update($validated);
-
-        return redirect()->route('admin.team.index')->with('success', 'Team member updated successfully.');
+        return redirect()
+            ->route('admin.team.index')
+            ->with('success', 'Team member updated successfully.');
     }
 
-    public function destroy(TeamMember $team)
+    public function destroy(TeamMember $team): RedirectResponse
     {
-        $team->delete();
-        return redirect()->route('admin.team.index')->with('success', 'Team member deleted.');
+        $this->authorize('delete', $team);
+
+        $this->teamService->delete($team);
+
+        return redirect()
+            ->route('admin.team.index')
+            ->with('success', 'Team member deleted.');
     }
 }
