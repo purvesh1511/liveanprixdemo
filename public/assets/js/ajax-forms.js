@@ -133,7 +133,8 @@ document.addEventListener('DOMContentLoaded', function() {
             xhr.send(params);
 
             xhr.onload = function() {
-                var response = xhr.response || {};
+                var response = xhr.response;
+                if (!response) { try { response = JSON.parse(xhr.responseText); } catch (e) { response = {}; } }
                 if (xhr.status >= 200 && xhr.status < 300 && (response.status === 'success' || response.success === true)) {
                     showToast(response.message || 'Submitted successfully!', 'success');
                     form.reset();
@@ -220,7 +221,8 @@ document.addEventListener('DOMContentLoaded', function() {
             xhr.send(params);
 
             xhr.onload = function() {
-                var response = xhr.response || {};
+                var response = xhr.response;
+                if (!response) { try { response = JSON.parse(xhr.responseText); } catch (e) { response = {}; } }
                 if (xhr.status >= 200 && xhr.status < 300 && (response.status === 'success' || response.success === true)) {
                     showToast(response.message || 'Message sent successfully!', 'success');
                     form.reset();
@@ -271,7 +273,8 @@ document.addEventListener('DOMContentLoaded', function() {
             xhr.send(params);
 
             xhr.onload = function() {
-                var response = xhr.response || {};
+                var response = xhr.response;
+                if (!response) { try { response = JSON.parse(xhr.responseText); } catch (e) { response = {}; } }
                 if (xhr.status >= 200 && xhr.status < 300 && (response.status === 'success' || response.success === true)) {
                     showToast(response.message || 'Thank you for subscribing!', 'success');
                     formEl.reset();
