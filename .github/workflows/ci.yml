@@ -57,6 +57,10 @@ jobs:
 
       - name: Run database migrations
         run: php artisan migrate --force
+        env:
+          DB_CONNECTION: sqlite
+          DB_DATABASE: ${{ github.workspace }}/database/database.sqlite
+          DB_URL: ''
 
       - name: Run Laravel Pint (Code Style)
         run: vendor/bin/pint --test
