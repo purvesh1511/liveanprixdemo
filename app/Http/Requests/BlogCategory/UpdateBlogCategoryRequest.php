@@ -18,7 +18,7 @@ class UpdateBlogCategoryRequest extends FormRequest
 
         return [
             'name' => 'required|string|max:200',
-            'slug' => 'nullable|string|max:200|unique:blog_categories,slug,' . $categoryId,
+            'slug' => 'nullable|string|max:200|unique:blog_categories,slug,'.$categoryId,
             'description' => 'nullable|string|max:500',
             'is_active' => 'boolean',
         ];

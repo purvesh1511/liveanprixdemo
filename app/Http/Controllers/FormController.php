@@ -1,11 +1,11 @@
 <?php
+
 namespace App\Http\Controllers;
 
 use App\Models\ContactInquiry;
 use App\Models\HireInquiry;
 use App\Models\NewsletterSubscriber;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Mail;
 
 class FormController extends Controller
 {

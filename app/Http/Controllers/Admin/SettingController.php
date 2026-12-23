@@ -30,6 +30,6 @@ class SettingController extends Controller
 
         $this->settingService->updateGroup($group, $request->validated());
 
-        return back()->with('success', ucfirst($group) . ' settings updated successfully.');
+        return back()->with('success', ucfirst($group).' settings updated successfully.');
     }
 }

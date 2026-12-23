@@ -2,13 +2,14 @@
 
 namespace App\Http\Requests\Testimonial;
 
+use App\Models\Testimonial;
 use Illuminate\Foundation\Http\FormRequest;
 
 class StoreTestimonialRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return $this->user()->can('create', \App\Models\Testimonial::class);
+        return $this->user()->can('create', Testimonial::class);
     }
 
     public function rules(): array

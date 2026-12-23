@@ -14,8 +14,6 @@ class ContactController extends Controller
 {
     /**
      * Store a new contact inquiry submitted via the public API.
-     *
-     * @return JsonResponse
      */
     public function store(Request $request): JsonResponse
     {

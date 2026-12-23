@@ -2,8 +2,8 @@
 
 namespace App\Repositories;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
 
@@ -54,6 +54,7 @@ abstract class BaseRepository implements RepositoryInterface
     public function update(Model $model, array $data): Model
     {
         $model->update($data);
+
         return $model->fresh();
     }
 
@@ -70,12 +71,14 @@ abstract class BaseRepository implements RepositoryInterface
     public function withTrashed(): static
     {
         $this->model = $this->model->withTrashed();
+
         return $this;
     }
 
     public function onlyTrashed(): static
     {
         $this->model = $this->model->onlyTrashed();
+
         return $this;
     }
 

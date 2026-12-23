@@ -15,7 +15,7 @@ class BlogResource extends JsonResource
             'slug' => $this->slug,
             'excerpt' => $this->excerpt,
             'body' => $this->body,
-            'featured_image' => $this->featured_image ? asset('storage/' . $this->featured_image) : null,
+            'featured_image' => $this->featured_image ? asset('storage/'.$this->featured_image) : null,
             'featured_image_path' => $this->featured_image,
             'category' => $this->whenLoaded('category', fn () => [
                 'id' => $this->category?->id,

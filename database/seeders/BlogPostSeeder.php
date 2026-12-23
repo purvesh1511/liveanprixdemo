@@ -300,11 +300,11 @@ Optimization • Analysis                UX Design • Architecture
         ];
 
         return $intros[array_rand($intros)]
-            . implode('', array_map(
-                fn ($s) => '<h2>' . $s[0] . '</h2><p>' . $s[1] . '</p>',
+            .implode('', array_map(
+                fn ($s) => '<h2>'.$s[0].'</h2><p>'.$s[1].'</p>',
                 $chosen
             ))
-            . $conclusions[array_rand($conclusions)];
+            .$conclusions[array_rand($conclusions)];
     }
 
     private function sectionBank(): array

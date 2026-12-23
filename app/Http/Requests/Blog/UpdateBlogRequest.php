@@ -18,7 +18,7 @@ class UpdateBlogRequest extends FormRequest
 
         return [
             'title' => 'required|string|max:200',
-            'slug' => 'nullable|string|max:200|unique:blog_posts,slug,' . $postId,
+            'slug' => 'nullable|string|max:200|unique:blog_posts,slug,'.$postId,
             'excerpt' => 'nullable|string|max:500',
             'body' => 'nullable|string',
             'featured_image' => 'nullable|file|mimes:jpeg,png,jpg,gif,webp|max:5048',

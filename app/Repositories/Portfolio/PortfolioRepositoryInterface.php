@@ -2,8 +2,6 @@
 
 namespace App\Repositories\Portfolio;
 
-use App\Models\Portfolio;
-use App\Repositories\BaseRepository;
 use App\Repositories\RepositoryInterface;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Pagination\LengthAwarePaginator;

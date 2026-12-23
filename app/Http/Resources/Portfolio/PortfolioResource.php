@@ -19,7 +19,7 @@ class PortfolioResource extends JsonResource
             'subtitle' => $this->subtitle,
             'description' => $this->description,
             'technology' => $this->technology,
-            'image' => $this->image ? asset('storage/' . $this->image) : null,
+            'image' => $this->image ? asset('storage/'.$this->image) : null,
             'image_path' => $this->image,
             'link' => $this->link,
             'features' => $this->features ?? [],

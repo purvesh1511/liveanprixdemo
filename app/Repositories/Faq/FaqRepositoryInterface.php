@@ -2,7 +2,6 @@
 
 namespace App\Repositories\Faq;
 
-use App\Models\Faq;
 use App\Repositories\RepositoryInterface;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Pagination\LengthAwarePaginator;
