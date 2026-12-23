@@ -210,7 +210,7 @@ $(document).ready(function () {
       data: form.serialize(),
 
       success: function (response) {
-        if (response.status === "success") {
+        if (response.status === "success" || response.success === true) {
           showToast(response.message || "Submitted successfully!", "success");
           form.trigger("reset");
         } else {
@@ -313,7 +313,7 @@ $(document).ready(function () {
       dataType: "json",
 
       success: function (response) {
-        if (response.status === "success") {
+        if (response.status === "success" || response.success === true) {
           showToast(response.message, "success");
 
           form.trigger("reset");
@@ -362,7 +362,7 @@ $(document).ready(function () {
       data: form.serialize(),
 
       success: function (response) {
-        if (response.status === "success") {
+        if (response.status === "success" || response.success === true) {
           showToast("Thank you for subscribing!", "success");
           form.trigger("reset");
         } else {

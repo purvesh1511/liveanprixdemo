@@ -134,7 +134,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
             xhr.onload = function() {
                 var response = xhr.response || {};
-                if (xhr.status === 200 && response.status === 'success') {
+                if (xhr.status === 200 && (response.status === 'success' || response.success === true)) {
                     showToast(response.message || 'Submitted successfully!', 'success');
                     form.reset();
                 } else {
@@ -221,7 +221,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
             xhr.onload = function() {
                 var response = xhr.response || {};
-                if (xhr.status === 200 && response.status === 'success') {
+                if (xhr.status === 200 && (response.status === 'success' || response.success === true)) {
                     showToast(response.message || 'Message sent successfully!', 'success');
                     form.reset();
                     if (charCount) charCount.textContent = '0';
@@ -272,7 +272,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
             xhr.onload = function() {
                 var response = xhr.response || {};
-                if (xhr.status === 200 && response.status === 'success') {
+                if (xhr.status === 200 && (response.status === 'success' || response.success === true)) {
                     showToast(response.message || 'Thank you for subscribing!', 'success');
                     formEl.reset();
                 } else {
