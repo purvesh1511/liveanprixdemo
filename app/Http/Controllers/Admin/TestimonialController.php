@@ -1,73 +1,88 @@
 <?php
+
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Testimonial\StoreTestimonialRequest;
+use App\Http\Requests\Testimonial\UpdateTestimonialRequest;
+use App\Http\Resources\Testimonial\TestimonialDataTableResource;
 use App\Models\Testimonial;
+use App\Services\Testimonial\TestimonialServiceInterface;
+use App\Support\DataTables\DataTableRequest;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\View\View;
 
 class TestimonialController extends Controller
 {
-    public function index()
+    public function __construct(
+        protected TestimonialServiceInterface $testimonialService
+    ) {}
+
+    public function index(): View
     {
-        $testimonials = Testimonial::orderBy('sort_order')->get();
-        return view('admin.testimonials.index', compact('testimonials'));
+        $this->authorize('viewAny', Testimonial::class);
+
+        return view('admin.testimonials.index');
     }
 
-    public function create()
+    public function data(Request $request): JsonResponse
     {
+        $this->authorize('viewAny', Testimonial::class);
+
+        $result = $this->testimonialService->getForDataTable(
+            DataTableRequest::fromRequest($request)
+        );
+
+        return response()->json([
+            'draw' => $result['draw'],
+            'recordsTotal' => $result['recordsTotal'],
+            'recordsFiltered' => $result['recordsFiltered'],
+            'data' => TestimonialDataTableResource::collection($result['models'])->resolve(),
+        ]);
+    }
+
+    public function create(): View
+    {
+        $this->authorize('create', Testimonial::class);
+
         return view('admin.testimonials.create');
     }
 
-    public function store(Request $request)
+    public function store(StoreTestimonialRequest $request): RedirectResponse
     {
-        $validated = $request->validate([
-            'name' => 'required|string|max:200',
-            'role' => 'nullable|string|max:200',
-            'initials' => 'nullable|string|max:5',
-            'message' => 'required|string',
-            'stars' => 'required|integer|min:1|max:5',
-            'color' => 'nullable|string|max:100',
-            'star_color' => 'nullable|string|max:20',
-            'is_active' => 'boolean',
-            'sort_order' => 'integer',
-        ]);
+        $this->testimonialService->create($request->validated());
 
-        $validated['is_active'] = $request->boolean('is_active');
-
-        Testimonial::create($validated);
-
-        return redirect()->route('admin.testimonials.index')->with('success', 'Testimonial created successfully.');
+        return redirect()
+            ->route('admin.testimonials.index')
+            ->with('success', 'Testimonial created successfully.');
     }
 
-    public function edit(Testimonial $testimonial)
+    public function edit(Testimonial $testimonial): View
     {
+        $this->authorize('update', $testimonial);
+
         return view('admin.testimonials.edit', compact('testimonial'));
     }
 
-    public function update(Request $request, Testimonial $testimonial)
+    public function update(UpdateTestimonialRequest $request, Testimonial $testimonial): RedirectResponse
     {
-        $validated = $request->validate([
-            'name' => 'required|string|max:200',
-            'role' => 'nullable|string|max:200',
-            'initials' => 'nullable|string|max:5',
-            'message' => 'required|string',
-            'stars' => 'required|integer|min:1|max:5',
-            'color' => 'nullable|string|max:100',
-            'star_color' => 'nullable|string|max:20',
-            'is_active' => 'boolean',
-            'sort_order' => 'integer',
-        ]);
+        $this->testimonialService->update($testimonial, $request->validated());
 
-        $validated['is_active'] = $request->boolean('is_active');
-
-        $testimonial->update($validated);
-
-        return redirect()->route('admin.testimonials.index')->with('success', 'Testimonial updated successfully.');
+        return redirect()
+            ->route('admin.testimonials.index')
+            ->with('success', 'Testimonial updated successfully.');
     }
 
-    public function destroy(Testimonial $testimonial)
+    public function destroy(Testimonial $testimonial): RedirectResponse
     {
-        $testimonial->delete();
-        return redirect()->route('admin.testimonials.index')->with('success', 'Testimonial deleted.');
+        $this->authorize('delete', $testimonial);
+
+        $this->testimonialService->delete($testimonial);
+
+        return redirect()
+            ->route('admin.testimonials.index')
+            ->with('success', 'Testimonial deleted.');
     }
 }

@@ -1,90 +1,91 @@
 <?php
+
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Service\StoreServiceRequest;
+use App\Http\Requests\Service\UpdateServiceRequest;
+use App\Http\Resources\Service\ServiceDataTableResource;
 use App\Models\Service;
+use App\Services\Service\ServiceServiceInterface;
+use App\Support\DataTables\DataTableRequest;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Str;
+use Illuminate\View\View;
 
 class ServiceController extends Controller
 {
-    public function index()
+    public function __construct(
+        protected ServiceServiceInterface $serviceService
+    ) {}
+
+    public function index(): View
     {
-        $services = Service::orderBy('sort_order')->get();
-        return view('admin.services.index', compact('services'));
+        $this->authorize('viewAny', Service::class);
+
+        return view('admin.services.index');
     }
 
-    public function create()
+    /**
+     * Server-side DataTables data source for the services listing.
+     */
+    public function data(Request $request): JsonResponse
     {
+        $this->authorize('viewAny', Service::class);
+
+        $result = $this->serviceService->getForDataTable(
+            DataTableRequest::fromRequest($request)
+        );
+
+        return response()->json([
+            'draw' => $result['draw'],
+            'recordsTotal' => $result['recordsTotal'],
+            'recordsFiltered' => $result['recordsFiltered'],
+            'data' => ServiceDataTableResource::collection($result['models'])->resolve(),
+        ]);
+    }
+
+    public function create(): View
+    {
+        $this->authorize('create', Service::class);
+
         return view('admin.services.create');
     }
 
-    public function store(Request $request)
+    public function store(StoreServiceRequest $request): RedirectResponse
     {
-        $validated = $request->validate([
-            'title' => 'required|string|max:200',
-            'slug' => 'nullable|string|max:200|unique:services,slug',
-            'icon' => 'nullable|string|max:50',
-            'color' => 'nullable|string|max:20',
-            'description' => 'nullable|string',
-            'short_description' => 'nullable|string|max:300',
-            'features' => 'nullable|array',
-            'category' => 'required|in:development,seo,marketing,branding',
-            'is_active' => 'boolean',
-            'sort_order' => 'integer',
-            'meta_title' => 'nullable|string|max:200',
-            'meta_description' => 'nullable|string|max:500',
-            'meta_keywords' => 'nullable|string|max:500',
-        ]);
+        $this->serviceService->create($request->validated());
 
-        if (empty($validated['slug'])) {
-            $validated['slug'] = Str::slug($validated['title']);
-        }
-        $validated['is_active'] = $request->boolean('is_active');
-        $validated['features'] = $request->input('features');
-
-        Service::create($validated);
-
-        return redirect()->route('admin.services.index')->with('success', 'Service created successfully.');
+        return redirect()
+            ->route('admin.services.index')
+            ->with('success', 'Service created successfully.');
     }
 
-    public function edit(Service $service)
+    public function edit(Service $service): View
     {
+        $this->authorize('update', $service);
+
         return view('admin.services.edit', compact('service'));
     }
 
-    public function update(Request $request, Service $service)
+    public function update(UpdateServiceRequest $request, Service $service): RedirectResponse
     {
-        $validated = $request->validate([
-            'title' => 'required|string|max:200',
-            'slug' => 'nullable|string|max:200|unique:services,slug,' . $service->id,
-            'icon' => 'nullable|string|max:50',
-            'color' => 'nullable|string|max:20',
-            'description' => 'nullable|string',
-            'short_description' => 'nullable|string|max:300',
-            'features' => 'nullable|array',
-            'category' => 'required|in:development,seo,marketing,branding',
-            'is_active' => 'boolean',
-            'sort_order' => 'integer',
-            'meta_title' => 'nullable|string|max:200',
-            'meta_description' => 'nullable|string|max:500',
-            'meta_keywords' => 'nullable|string|max:500',
-        ]);
+        $this->serviceService->update($service, $request->validated());
 
-        if (empty($validated['slug'])) {
-            $validated['slug'] = Str::slug($validated['title']);
-        }
-        $validated['is_active'] = $request->boolean('is_active');
-        $validated['features'] = $request->input('features');
-
-        $service->update($validated);
-
-        return redirect()->route('admin.services.index')->with('success', 'Service updated successfully.');
+        return redirect()
+            ->route('admin.services.index')
+            ->with('success', 'Service updated successfully.');
     }
 
-    public function destroy(Service $service)
+    public function destroy(Service $service): RedirectResponse
     {
-        $service->delete();
-        return redirect()->route('admin.services.index')->with('success', 'Service deleted.');
+        $this->authorize('delete', $service);
+
+        $this->serviceService->delete($service);
+
+        return redirect()
+            ->route('admin.services.index')
+            ->with('success', 'Service deleted.');
     }
 }

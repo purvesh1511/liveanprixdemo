@@ -1,106 +1,88 @@
 <?php
+
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Portfolio\StorePortfolioRequest;
+use App\Http\Requests\Portfolio\UpdatePortfolioRequest;
+use App\Http\Resources\Portfolio\PortfolioDataTableResource;
 use App\Models\Portfolio;
+use App\Services\Portfolio\PortfolioServiceInterface;
+use App\Support\DataTables\DataTableRequest;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Str;
+use Illuminate\View\View;
 
 class PortfolioController extends Controller
 {
-    public function index()
+    public function __construct(
+        protected PortfolioServiceInterface $portfolioService
+    ) {}
+
+    public function index(): View
     {
-        $portfolios = Portfolio::orderBy('sort_order')->get();
-        return view('admin.portfolios.index', compact('portfolios'));
+        $this->authorize('viewAny', Portfolio::class);
+
+        return view('admin.portfolios.index');
     }
 
-    public function create()
+    public function data(Request $request): JsonResponse
     {
+        $this->authorize('viewAny', Portfolio::class);
+
+        $result = $this->portfolioService->getForDataTable(
+            DataTableRequest::fromRequest($request)
+        );
+
+        return response()->json([
+            'draw' => $result['draw'],
+            'recordsTotal' => $result['recordsTotal'],
+            'recordsFiltered' => $result['recordsFiltered'],
+            'data' => PortfolioDataTableResource::collection($result['models'])->resolve(),
+        ]);
+    }
+
+    public function create(): View
+    {
+        $this->authorize('create', Portfolio::class);
+
         return view('admin.portfolios.create');
     }
 
-    public function store(Request $request)
+    public function store(StorePortfolioRequest $request): RedirectResponse
     {
-        $validated = $request->validate([
-            'title' => 'required|string|max:200',
-            'slug' => 'nullable|string|max:200|unique:portfolios,slug',
-            'category' => 'required|in:web,shopify,seo,marketing',
-            'type' => 'nullable|string|max:100',
-            'type_color' => 'nullable|string|max:20',
-            'subtitle' => 'nullable|string|max:100',
-            'description' => 'nullable|string',
-            'technology' => 'nullable|string|max:100',
-            'image' => 'nullable|file|mimes:jpeg,png,jpg,gif,webp|max:5048',
-            'link' => 'nullable|string|max:500',
-            'features' => 'nullable|array',
-            'is_active' => 'boolean',
-            'sort_order' => 'integer',
-        ]);
+        $this->portfolioService->create($request->validated());
 
-        if (empty($validated['slug'])) {
-            $validated['slug'] = Str::slug($validated['title']);
-        }
-        $validated['is_active'] = $request->boolean('is_active');
-        $validated['features'] = $request->input('features');
-
-        if ($request->hasFile('image')) {
-            $validated['image'] = $request->file('image')->store('portfolios', 'public');
-        } else {
-            unset($validated['image']);
-        }
-
-        Portfolio::create($validated);
-
-        return redirect()->route('admin.portfolios.index')->with('success', 'Portfolio item created successfully.');
+        return redirect()
+            ->route('admin.portfolios.index')
+            ->with('success', 'Portfolio item created successfully.');
     }
 
-    public function edit(Portfolio $portfolio)
+    public function edit(Portfolio $portfolio): View
     {
+        $this->authorize('update', $portfolio);
+
         return view('admin.portfolios.edit', compact('portfolio'));
     }
 
-    public function update(Request $request, Portfolio $portfolio)
+    public function update(UpdatePortfolioRequest $request, Portfolio $portfolio): RedirectResponse
     {
-        $validated = $request->validate([
-            'title' => 'required|string|max:200',
-            'slug' => 'nullable|string|max:200|unique:portfolios,slug,' . $portfolio->id,
-            'category' => 'required|in:web,shopify,seo,marketing',
-            'type' => 'nullable|string|max:100',
-            'type_color' => 'nullable|string|max:20',
-            'subtitle' => 'nullable|string|max:100',
-            'description' => 'nullable|string',
-            'technology' => 'nullable|string|max:100',
-            'image' => 'nullable|file|mimes:jpeg,png,jpg,gif,webp|max:5048',
-            'link' => 'nullable|string|max:500',
-            'features' => 'nullable|array',
-            'is_active' => 'boolean',
-            'sort_order' => 'integer',
-        ]);
+        $this->portfolioService->update($portfolio, $request->validated());
 
-        if (empty($validated['slug'])) {
-            $validated['slug'] = Str::slug($validated['title']);
-        }
-        $validated['is_active'] = $request->boolean('is_active');
-        $validated['features'] = $request->input('features');
-
-        if ($request->hasFile('image')) {
-            if ($portfolio->image && !str_starts_with($portfolio->image, 'http') && Storage::disk('public')->exists($portfolio->image)) {
-                Storage::disk('public')->delete($portfolio->image);
-            }
-            $validated['image'] = $request->file('image')->store('portfolios', 'public');
-        } else {
-            unset($validated['image']);
-        }
-
-        $portfolio->update($validated);
-
-        return redirect()->route('admin.portfolios.index')->with('success', 'Portfolio item updated successfully.');
+        return redirect()
+            ->route('admin.portfolios.index')
+            ->with('success', 'Portfolio item updated successfully.');
     }
 
-    public function destroy(Portfolio $portfolio)
+    public function destroy(Portfolio $portfolio): RedirectResponse
     {
-        $portfolio->delete();
-        return redirect()->route('admin.portfolios.index')->with('success', 'Portfolio item deleted.');
+        $this->authorize('delete', $portfolio);
+
+        $this->portfolioService->delete($portfolio);
+
+        return redirect()
+            ->route('admin.portfolios.index')
+            ->with('success', 'Portfolio item deleted.');
     }
 }

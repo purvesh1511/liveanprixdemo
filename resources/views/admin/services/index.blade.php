@@ -5,7 +5,7 @@
 
 @section('content')
 <div class="flex items-center justify-between mb-6">
-    <p class="text-sm text-gray-500">{{ $services->count() }} services total</p>
+    <p class="text-sm text-gray-500"><span id="services-count">0</span> services total</p>
     <a href="{{ route('admin.services.create') }}" class="bg-[#00ffb3] text-black font-bold px-5 py-2.5 rounded-xl text-sm hover:bg-[#00e6a0] transition">
         <i class="fas fa-plus mr-1"></i> Add Service
     </a>
@@ -13,7 +13,7 @@
 
 <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
     <div class="overflow-x-auto">
-        <table id="services-table" class="w-full text-sm datatable">
+        <table id="services-table" class="w-full text-sm">
             <thead class="bg-gray-50">
                 <tr>
                     <th class="text-left px-6 py-3 font-medium text-gray-500">Title</th>
@@ -21,41 +21,34 @@
                     <th class="text-left px-6 py-3 font-medium text-gray-500">Category</th>
                     <th class="text-left px-6 py-3 font-medium text-gray-500">Status</th>
                     <th class="text-left px-6 py-3 font-medium text-gray-500">Sort</th>
-                    <th class="text-right px-6 py-3 font-medium text-gray-500 no-sort">Actions</th>
+                    <th class="text-right px-6 py-3 font-medium text-gray-500">Actions</th>
                 </tr>
             </thead>
-            <tbody class="divide-y divide-gray-100">
-                @forelse($services as $service)
-                <tr>
-                    <td class="px-6 py-4 font-medium text-gray-800">{{ $service->title }}</td>
-                    <td class="px-6 py-4 text-gray-500">{{ $service->slug }}</td>
-                    <td class="px-6 py-4 text-gray-500 capitalize">{{ $service->category }}</td>
-                    <td class="px-6 py-4">
-                        @if($service->is_active)
-                            <span class="px-2 py-1 text-xs rounded-full bg-green-50 text-green-600">Active</span>
-                        @else
-                            <span class="px-2 py-1 text-xs rounded-full bg-gray-100 text-gray-500">Inactive</span>
-                        @endif
-                    </td>
-                    <td class="px-6 py-4 text-gray-500">{{ $service->sort_order }}</td>
-                    <td class="px-6 py-4 text-right">
-                        <a href="{{ route('admin.services.edit', $service) }}" class="text-blue-500 hover:text-blue-700 text-sm mr-3"><i class="fas fa-edit"></i> Edit</a>
-                        <form action="{{ route('admin.services.destroy', $service) }}" method="POST" class="inline">
-                            @csrf @method('DELETE')
-                            <button type="submit" class="text-red-500 hover:text-red-700 text-sm" data-confirm="Delete this service?"><i class="fas fa-trash"></i> Delete</button>
-                        </form>
-                    </td>
-                </tr>
-                @empty
-                <tr><td colspan="6" class="px-6 py-8 text-center text-gray-400">No services found.</td></tr>
-                @endforelse
-            </tbody>
+            <tbody class="divide-y divide-gray-100"></tbody>
         </table>
     </div>
-    @if(method_exists($services, 'links'))
-    <div class="px-6 py-4 border-t border-gray-100">
-        {{ $services->links() }}
-    </div>
-    @endif
 </div>
 @endsection
+
+@push('scripts')
+<script>
+jQuery(function () {
+    const dt = AdminDataTable;
+    dt.init({
+        table: '#services-table',
+        url: @json(route('admin.services.data')),
+        countId: 'services-count',
+        emptyText: 'No services found.',
+        order: [[4, 'asc']],
+        columns: [
+            { data: 'title', name: 'title', render: (d) => `<span class="font-medium text-gray-800">${dt.escapeHtml(d)}</span>` },
+            { data: 'slug', name: 'slug', render: (d) => `<span class="text-gray-500">${dt.escapeHtml(d)}</span>` },
+            { data: 'category', name: 'category', render: (d) => `<span class="text-gray-500 capitalize">${dt.escapeHtml(d)}</span>` },
+            { data: 'is_active', name: 'is_active', render: (d) => dt.statusBadge(d) },
+            { data: 'sort_order', name: 'sort_order' },
+            { data: null, name: 'actions', orderable: false, searchable: false, className: 'text-right', render: (d, t, row) => dt.renderActions(row, 'Delete this service?') }
+        ]
+    });
+});
+</script>
+@endpush

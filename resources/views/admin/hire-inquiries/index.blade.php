@@ -6,7 +6,7 @@
 @section('content')
 <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
     <div class="overflow-x-auto">
-        <table id="hire-inquiries-table" class="w-full text-sm datatable" data-order='[[5, "desc"]]'>
+        <table id="hire-inquiries-table" class="w-full text-sm">
             <thead class="bg-gray-50">
                 <tr>
                     <th class="text-left px-6 py-3 font-medium text-gray-500">Name</th>
@@ -15,43 +15,36 @@
                     <th class="text-left px-6 py-3 font-medium text-gray-500">Service</th>
                     <th class="text-left px-6 py-3 font-medium text-gray-500">Status</th>
                     <th class="text-left px-6 py-3 font-medium text-gray-500">Date</th>
-                    <th class="text-right px-6 py-3 font-medium text-gray-500 no-sort">Actions</th>
+                    <th class="text-right px-6 py-3 font-medium text-gray-500">Actions</th>
                 </tr>
             </thead>
-            <tbody class="divide-y divide-gray-100">
-                @forelse($inquiries as $inquiry)
-                <tr class="{{ !$inquiry->is_read ? 'bg-blue-50/30' : '' }}">
-                    <td class="px-6 py-4 font-medium text-gray-800">{{ $inquiry->name }}</td>
-                    <td class="px-6 py-4 text-gray-500"><a href="mailto:{{ $inquiry->email }}" class="hover:text-blue-500 hover:underline">{{ $inquiry->email }}</a></td>
-                    <td class="px-6 py-4 text-gray-500">@if($inquiry->phone)<a href="tel:{{ preg_replace('/[^0-9+]/', '', $inquiry->phone) }}" class="hover:text-blue-500 hover:underline">{{ $inquiry->phone }}</a>@else - @endif</td>
-                    <td class="px-6 py-4 text-gray-500">{{ $inquiry->service_type ?? '-' }}</td>
-                    <td class="px-6 py-4">
-                        @if($inquiry->is_read)
-                            <span class="px-2 py-1 text-xs rounded-full bg-green-50 text-green-600">Read</span>
-                        @else
-                            <span class="px-2 py-1 text-xs rounded-full bg-red-50 text-red-600">Unread</span>
-                        @endif
-                    </td>
-                    <td class="px-6 py-4 text-gray-500">{{ $inquiry->created_at->format('M d, Y') }}</td>
-                    <td class="px-6 py-4 text-right whitespace-nowrap">
-                        <a href="{{ route('admin.hire-inquiries.show', $inquiry) }}" class="text-blue-500 hover:text-blue-700 text-sm mr-3"><i class="fas fa-eye"></i> View</a>
-                        @if(!$inquiry->is_read)
-                        <form action="{{ route('admin.hire-inquiries.read', $inquiry) }}" method="POST" class="inline">
-                            @csrf @method('PATCH')
-                            <button type="submit" class="text-green-500 hover:text-green-700 text-sm mr-3"><i class="fas fa-check"></i> Mark Read</button>
-                        </form>
-                        @endif
-                        <form action="{{ route('admin.hire-inquiries.destroy', $inquiry) }}" method="POST" class="inline">
-                            @csrf @method('DELETE')
-                            <button type="submit" class="text-red-500 hover:text-red-700 text-sm" data-confirm="Delete this inquiry?"><i class="fas fa-trash"></i> Delete</button>
-                        </form>
-                    </td>
-                </tr>
-                @empty
-                <tr><td colspan="7" class="px-6 py-8 text-center text-gray-400">No hire inquiries found.</td></tr>
-                @endforelse
-            </tbody>
+            <tbody class="divide-y divide-gray-100"></tbody>
         </table>
     </div>
 </div>
 @endsection
+
+@push('scripts')
+<script>
+jQuery(function () {
+    const dt = AdminDataTable;
+    dt.init({
+        table: '#hire-inquiries-table',
+        url: @json(route('admin.hire-inquiries.data')),
+        countId: null,
+        emptyText: 'No hire inquiries found.',
+        order: [[5, 'desc']],
+        createdRow: (row, data) => { if (!data.is_read) row.classList.add('bg-blue-50/30'); },
+        columns: [
+            { data: 'name', name: 'name', render: (d) => `<span class="font-medium text-gray-800">${dt.escapeHtml(d)}</span>` },
+            { data: 'email', name: 'email', render: (d) => `<a href="mailto:${dt.escapeHtml(d)}" class="text-gray-500 hover:text-blue-500 hover:underline">${dt.escapeHtml(d)}</a>` },
+            { data: 'phone', name: 'phone', render: (d) => d ? `<a href="tel:${dt.escapeHtml(String(d).replace(/[^0-9+]/g, ''))}" class="text-gray-500 hover:text-blue-500 hover:underline">${dt.escapeHtml(d)}</a>` : '<span class="text-gray-400">-</span>' },
+            { data: 'service_type', name: 'service_type', render: (d) => `<span class="text-gray-500">${dt.escapeHtml(d ?? '-')}</span>` },
+            { data: 'is_read', name: 'is_read', render: (d) => dt.readBadge(d) },
+            { data: 'created_at', name: 'created_at', render: (d) => `<span class="text-gray-500">${dt.escapeHtml(d ?? '-')}</span>` },
+            { data: null, name: 'actions', orderable: false, searchable: false, className: 'text-right whitespace-nowrap', render: (d, t, row) => dt.renderInquiryActions(row, 'Delete this inquiry?') }
+        ]
+    });
+});
+</script>
+@endpush

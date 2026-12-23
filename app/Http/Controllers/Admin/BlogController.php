@@ -1,106 +1,94 @@
 <?php
+
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Blog\StoreBlogRequest;
+use App\Http\Requests\Blog\UpdateBlogRequest;
+use App\Http\Resources\Blog\BlogDataTableResource;
 use App\Models\BlogPost;
-use App\Models\BlogCategory;
+use App\Services\Blog\BlogServiceInterface;
+use App\Services\BlogCategory\BlogCategoryServiceInterface;
+use App\Support\DataTables\DataTableRequest;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Str;
+use Illuminate\View\View;
 
 class BlogController extends Controller
 {
-    public function index()
+    public function __construct(
+        protected BlogServiceInterface $blogService,
+        protected BlogCategoryServiceInterface $categoryService
+    ) {}
+
+    public function index(): View
     {
-        $posts = BlogPost::with('category')->latest()->get();
-        return view('admin.blog.index', compact('posts'));
+        $this->authorize('viewAny', BlogPost::class);
+
+        return view('admin.blog.index');
     }
 
-    public function create()
+    public function data(Request $request): JsonResponse
     {
-        $categories = BlogCategory::where('is_active', true)->get();
+        $this->authorize('viewAny', BlogPost::class);
+
+        $result = $this->blogService->getForDataTable(
+            DataTableRequest::fromRequest($request)
+        );
+
+        return response()->json([
+            'draw' => $result['draw'],
+            'recordsTotal' => $result['recordsTotal'],
+            'recordsFiltered' => $result['recordsFiltered'],
+            'data' => BlogDataTableResource::collection($result['models'])->resolve(),
+        ]);
+    }
+
+    public function create(): View
+    {
+        $this->authorize('create', BlogPost::class);
+
+        $categories = $this->categoryService->getActive();
+
         return view('admin.blog.create', compact('categories'));
     }
 
-    public function store(Request $request)
+    public function store(StoreBlogRequest $request): RedirectResponse
     {
-        $validated = $request->validate([
-            'title' => 'required|string|max:200',
-            'slug' => 'nullable|string|max:200|unique:blog_posts,slug',
-            'excerpt' => 'nullable|string|max:500',
-            'body' => 'nullable|string',
-            'featured_image' => 'nullable|file|mimes:jpeg,png,jpg,gif,webp|max:5048',
-            'category_id' => 'required|exists:blog_categories,id',
-            'author' => 'nullable|string|max:100',
-            'meta_title' => 'nullable|string|max:200',
-            'meta_description' => 'nullable|string|max:500',
-            'meta_keywords' => 'nullable|string|max:500',
-            'is_published' => 'boolean',
-            'published_at' => 'nullable|date',
-        ]);
+        $this->blogService->create($request->validated());
 
-        if (empty($validated['slug'])) {
-            $validated['slug'] = Str::slug($validated['title']);
-        }
-        $validated['is_published'] = $request->boolean('is_published');
-        $validated['author'] = $validated['author'] ?? auth()->user()->name;
-
-        if ($request->hasFile('featured_image')) {
-            $validated['featured_image'] = $request->file('featured_image')->store('blog', 'public');
-        } else {
-            unset($validated['featured_image']);
-        }
-
-        BlogPost::create($validated);
-
-        return redirect()->route('admin.blog.index')->with('success', 'Blog post created successfully.');
+        return redirect()
+            ->route('admin.blog.index')
+            ->with('success', 'Blog post created successfully.');
     }
 
-    public function edit(BlogPost $blog)
+    public function edit(BlogPost $blog): View
     {
-        $categories = BlogCategory::where('is_active', true)->get();
+        $this->authorize('update', $blog);
+
+        $categories = $this->categoryService->getActive();
+
         return view('admin.blog.edit', ['post' => $blog, 'categories' => $categories]);
     }
 
-    public function update(Request $request, BlogPost $blog)
+    public function update(UpdateBlogRequest $request, BlogPost $blog): RedirectResponse
     {
-        $validated = $request->validate([
-            'title' => 'required|string|max:200',
-            'slug' => 'nullable|string|max:200|unique:blog_posts,slug,' . $blog->id,
-            'excerpt' => 'nullable|string|max:500',
-            'body' => 'nullable|string',
-            'featured_image' => 'nullable|file|mimes:jpeg,png,jpg,gif,webp|max:5048',
-            'category_id' => 'required|exists:blog_categories,id',
-            'author' => 'nullable|string|max:100',
-            'meta_title' => 'nullable|string|max:200',
-            'meta_description' => 'nullable|string|max:500',
-            'meta_keywords' => 'nullable|string|max:500',
-            'is_published' => 'boolean',
-            'published_at' => 'nullable|date',
-        ]);
+        $this->blogService->update($blog, $request->validated());
 
-        if (empty($validated['slug'])) {
-            $validated['slug'] = Str::slug($validated['title']);
-        }
-        $validated['is_published'] = $request->boolean('is_published');
-
-        if ($request->hasFile('featured_image')) {
-            if ($blog->featured_image && Storage::disk('public')->exists($blog->featured_image)) {
-                Storage::disk('public')->delete($blog->featured_image);
-            }
-            $validated['featured_image'] = $request->file('featured_image')->store('blog', 'public');
-        } else {
-            unset($validated['featured_image']);
-        }
-
-        $blog->update($validated);
-
-        return redirect()->route('admin.blog.index')->with('success', 'Blog post updated successfully.');
+        return redirect()
+            ->route('admin.blog.index')
+            ->with('success', 'Blog post updated successfully.');
     }
 
-    public function destroy(BlogPost $blog)
+    public function destroy(BlogPost $blog): RedirectResponse
     {
-        $blog->delete();
-        return redirect()->route('admin.blog.index')->with('success', 'Blog post deleted.');
+        $this->authorize('delete', $blog);
+
+        $this->blogService->delete($blog);
+
+        return redirect()
+            ->route('admin.blog.index')
+            ->with('success', 'Blog post deleted.');
     }
 }
