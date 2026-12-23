@@ -45,7 +45,7 @@ jobs:
         run: composer install --prefer-dist --no-progress --no-suggest
 
       - name: Copy environment file
-        run: cp .env.example .env
+        run: cp .env.master .env
 
       - name: Create SQLite database
         run: |
@@ -60,6 +60,7 @@ jobs:
         env:
           DB_CONNECTION: sqlite
           DB_DATABASE: ${{ github.workspace }}/database/database.sqlite
+          DB_URL: ''
 
       - name: Run Laravel Pint (Code Style)
         run: vendor/bin/pint --test
