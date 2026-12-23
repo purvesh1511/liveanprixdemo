@@ -1,9 +1,9 @@
 <?php
+
 namespace App\Http\Controllers;
 
-use App\Models\Testimonial;
-use App\Models\Service;
 use App\Models\Faq;
+use App\Models\Testimonial;
 
 class HomeController extends Controller
 {

@@ -11,8 +11,6 @@ class NewsletterController extends Controller
 {
     /**
      * Subscribe an email to the newsletter.
-     *
-     * @return JsonResponse
      */
     public function subscribe(Request $request): JsonResponse
     {

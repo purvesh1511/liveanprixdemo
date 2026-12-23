@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Portfolio;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Support\Str;
 
 class UpdatePortfolioRequest extends FormRequest
 {
@@ -14,10 +15,10 @@ class UpdatePortfolioRequest extends FormRequest
     public function rules(): array
     {
         $portfolioId = $this->route('portfolio')->id ?? null;
-        
+
         return [
             'title' => 'required|string|max:200',
-            'slug' => 'nullable|string|max:200|unique:portfolios,slug,' . $portfolioId,
+            'slug' => 'nullable|string|max:200|unique:portfolios,slug,'.$portfolioId,
             'category' => 'required|in:web,shopify,seo,marketing',
             'type' => 'nullable|string|max:100',
             'type_color' => 'nullable|string|max:20',
@@ -50,7 +51,7 @@ class UpdatePortfolioRequest extends FormRequest
     {
         if (empty($this->slug)) {
             $this->merge([
-                'slug' => \Illuminate\Support\Str::slug($this->title),
+                'slug' => Str::slug($this->title),
             ]);
         }
         $this->merge([

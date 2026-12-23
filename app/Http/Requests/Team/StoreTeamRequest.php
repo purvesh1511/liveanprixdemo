@@ -2,13 +2,14 @@
 
 namespace App\Http\Requests\Team;
 
+use App\Models\TeamMember;
 use Illuminate\Foundation\Http\FormRequest;
 
 class StoreTeamRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return $this->user()->can('create', \App\Models\TeamMember::class);
+        return $this->user()->can('create', TeamMember::class);
     }
 
     public function rules(): array

@@ -2,8 +2,6 @@
 
 namespace App\Repositories\Testimonial;
 
-use App\Models\Testimonial;
-use App\Repositories\BaseRepository;
 use App\Repositories\RepositoryInterface;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Pagination\LengthAwarePaginator;

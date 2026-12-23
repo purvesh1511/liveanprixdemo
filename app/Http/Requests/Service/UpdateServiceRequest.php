@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Service;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Support\Str;
 
 class UpdateServiceRequest extends FormRequest
 {
@@ -14,10 +15,10 @@ class UpdateServiceRequest extends FormRequest
     public function rules(): array
     {
         $serviceId = $this->route('service')->id ?? null;
-        
+
         return [
             'title' => 'required|string|max:200',
-            'slug' => 'nullable|string|max:200|unique:services,slug,' . $serviceId,
+            'slug' => 'nullable|string|max:200|unique:services,slug,'.$serviceId,
             'icon' => 'nullable|string|max:50',
             'color' => 'nullable|string|max:20',
             'description' => 'nullable|string',
@@ -47,7 +48,7 @@ class UpdateServiceRequest extends FormRequest
     {
         if (empty($this->slug)) {
             $this->merge([
-                'slug' => \Illuminate\Support\Str::slug($this->title),
+                'slug' => Str::slug($this->title),
             ]);
         }
         $this->merge([

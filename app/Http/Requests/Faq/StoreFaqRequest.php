@@ -2,13 +2,14 @@
 
 namespace App\Http\Requests\Faq;
 
+use App\Models\Faq;
 use Illuminate\Foundation\Http\FormRequest;
 
 class StoreFaqRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return $this->user()->can('create', \App\Models\Faq::class);
+        return $this->user()->can('create', Faq::class);
     }
 
     public function rules(): array

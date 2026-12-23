@@ -26,7 +26,7 @@ class ContactInquiryMail extends Mailable
      */
     public function envelope(): Envelope
     {
-        $service = $this->inquiry->service ? ' (' . $this->inquiry->service . ')' : '';
+        $service = $this->inquiry->service ? ' ('.$this->inquiry->service.')' : '';
 
         return new Envelope(
             subject: 'New Contact Inquiry from '.$this->inquiry->name.$service,

@@ -1,14 +1,24 @@
 <?php
 
+use App\Http\Controllers\Admin\AuthController;
+use App\Http\Controllers\Admin\BlogCategoryController;
+use App\Http\Controllers\Admin\ContactInquiryController;
+use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\FaqController;
+use App\Http\Controllers\Admin\HireInquiryController;
+use App\Http\Controllers\Admin\PortfolioController;
+use App\Http\Controllers\Admin\ServiceController;
+use App\Http\Controllers\Admin\SettingController;
+use App\Http\Controllers\Admin\SubscriberController;
+use App\Http\Controllers\Admin\TeamController;
+use App\Http\Controllers\Admin\TestimonialController;
+use App\Http\Controllers\BlogController;
+use App\Http\Controllers\FormController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PageController;
-use App\Http\Controllers\FormController;
-use App\Http\Controllers\BlogController;
 use App\Http\Controllers\SitemapController;
-use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Artisan;
-
-
+use Illuminate\Support\Facades\Route;
 
 // Public routes
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -51,96 +61,96 @@ Route::permanentRedirect('/advertising', '/advertising-agency');
 Route::permanentRedirect('/branding-creative', '/branding-agency');
 
 // Leftovers from the old WordPress site
-Route::permanentRedirect('/feed', config('anprix.url') . '/blog');
+Route::permanentRedirect('/feed', config('anprix.url').'/blog');
 Route::get('/hello-world', fn () => abort(410));
 
 // Sitemap
 Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
 
 // Admin Auth routes
-Route::get('/admin/login', [\App\Http\Controllers\Admin\AuthController::class, 'showLogin'])->name('admin.login');
-Route::post('/admin/login', [\App\Http\Controllers\Admin\AuthController::class, 'login'])->name('admin.login.post');
-Route::post('/admin/logout', [\App\Http\Controllers\Admin\AuthController::class, 'logout'])->name('admin.logout')->middleware('auth');
+Route::get('/admin/login', [AuthController::class, 'showLogin'])->name('admin.login');
+Route::post('/admin/login', [AuthController::class, 'login'])->name('admin.login.post');
+Route::post('/admin/logout', [AuthController::class, 'logout'])->name('admin.logout')->middleware('auth');
 
 // Admin Change Password routes
-Route::get('/admin/password', [\App\Http\Controllers\Admin\AuthController::class, 'showChangePassword'])->name('admin.password.edit')->middleware(['auth', 'admin']);
-Route::patch('/admin/password', [\App\Http\Controllers\Admin\AuthController::class, 'updatePassword'])->name('admin.password.update')->middleware(['auth', 'admin']);
+Route::get('/admin/password', [AuthController::class, 'showChangePassword'])->name('admin.password.edit')->middleware(['auth', 'admin']);
+Route::patch('/admin/password', [AuthController::class, 'updatePassword'])->name('admin.password.update')->middleware(['auth', 'admin']);
 
 // Admin routes (protected)
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(function () {
-    Route::get('/', [\App\Http\Controllers\Admin\DashboardController::class, 'index'])->name('dashboard');
+    Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
 
     // Services
-    Route::get('services/data', [\App\Http\Controllers\Admin\ServiceController::class, 'data'])->name('services.data');
-    Route::resource('services', \App\Http\Controllers\Admin\ServiceController::class);
+    Route::get('services/data', [ServiceController::class, 'data'])->name('services.data');
+    Route::resource('services', ServiceController::class);
 
     // Portfolios
-    Route::get('portfolios/data', [\App\Http\Controllers\Admin\PortfolioController::class, 'data'])->name('portfolios.data');
-    Route::resource('portfolios', \App\Http\Controllers\Admin\PortfolioController::class);
+    Route::get('portfolios/data', [PortfolioController::class, 'data'])->name('portfolios.data');
+    Route::resource('portfolios', PortfolioController::class);
 
     // Team Members
-    Route::get('team/data', [\App\Http\Controllers\Admin\TeamController::class, 'data'])->name('team.data');
-    Route::resource('team', \App\Http\Controllers\Admin\TeamController::class);
+    Route::get('team/data', [TeamController::class, 'data'])->name('team.data');
+    Route::resource('team', TeamController::class);
 
     // Testimonials
-    Route::get('testimonials/data', [\App\Http\Controllers\Admin\TestimonialController::class, 'data'])->name('testimonials.data');
-    Route::resource('testimonials', \App\Http\Controllers\Admin\TestimonialController::class);
+    Route::get('testimonials/data', [TestimonialController::class, 'data'])->name('testimonials.data');
+    Route::resource('testimonials', TestimonialController::class);
 
     // FAQs
-    Route::get('faqs/data', [\App\Http\Controllers\Admin\FaqController::class, 'data'])->name('faqs.data');
-    Route::resource('faqs', \App\Http\Controllers\Admin\FaqController::class);
+    Route::get('faqs/data', [FaqController::class, 'data'])->name('faqs.data');
+    Route::resource('faqs', FaqController::class);
 
     // Blog Categories
-    Route::get('blog/categories/data', [\App\Http\Controllers\Admin\BlogCategoryController::class, 'data'])->name('blog-categories.data');
-    Route::resource('blog/categories', \App\Http\Controllers\Admin\BlogCategoryController::class)->except(['show'])->names(['index' => 'blog-categories.index', 'create' => 'blog-categories.create', 'store' => 'blog-categories.store', 'edit' => 'blog-categories.edit', 'update' => 'blog-categories.update', 'destroy' => 'blog-categories.destroy']);
+    Route::get('blog/categories/data', [BlogCategoryController::class, 'data'])->name('blog-categories.data');
+    Route::resource('blog/categories', BlogCategoryController::class)->except(['show'])->names(['index' => 'blog-categories.index', 'create' => 'blog-categories.create', 'store' => 'blog-categories.store', 'edit' => 'blog-categories.edit', 'update' => 'blog-categories.update', 'destroy' => 'blog-categories.destroy']);
 
     // Blog Posts
-    Route::get('blog/data', [\App\Http\Controllers\Admin\BlogController::class, 'data'])->name('blog.data');
-    Route::resource('blog', \App\Http\Controllers\Admin\BlogController::class);
+    Route::get('blog/data', [App\Http\Controllers\Admin\BlogController::class, 'data'])->name('blog.data');
+    Route::resource('blog', App\Http\Controllers\Admin\BlogController::class);
 
     // Contact Inquiries
-    Route::get('contact-inquiries/data', [\App\Http\Controllers\Admin\ContactInquiryController::class, 'data'])->name('contact-inquiries.data');
-    Route::get('contact-inquiries', [\App\Http\Controllers\Admin\ContactInquiryController::class, 'index'])->name('contact-inquiries.index');
-    Route::get('contact-inquiries/{id}', [\App\Http\Controllers\Admin\ContactInquiryController::class, 'show'])->name('contact-inquiries.show');
-    Route::patch('contact-inquiries/{id}/read', [\App\Http\Controllers\Admin\ContactInquiryController::class, 'markRead'])->name('contact-inquiries.read');
-    Route::delete('contact-inquiries/{id}', [\App\Http\Controllers\Admin\ContactInquiryController::class, 'destroy'])->name('contact-inquiries.destroy');
+    Route::get('contact-inquiries/data', [ContactInquiryController::class, 'data'])->name('contact-inquiries.data');
+    Route::get('contact-inquiries', [ContactInquiryController::class, 'index'])->name('contact-inquiries.index');
+    Route::get('contact-inquiries/{id}', [ContactInquiryController::class, 'show'])->name('contact-inquiries.show');
+    Route::patch('contact-inquiries/{id}/read', [ContactInquiryController::class, 'markRead'])->name('contact-inquiries.read');
+    Route::delete('contact-inquiries/{id}', [ContactInquiryController::class, 'destroy'])->name('contact-inquiries.destroy');
 
     // Hire Inquiries
-    Route::get('hire-inquiries/data', [\App\Http\Controllers\Admin\HireInquiryController::class, 'data'])->name('hire-inquiries.data');
-    Route::get('hire-inquiries', [\App\Http\Controllers\Admin\HireInquiryController::class, 'index'])->name('hire-inquiries.index');
-    Route::get('hire-inquiries/{id}', [\App\Http\Controllers\Admin\HireInquiryController::class, 'show'])->name('hire-inquiries.show');
-    Route::patch('hire-inquiries/{id}/read', [\App\Http\Controllers\Admin\HireInquiryController::class, 'markRead'])->name('hire-inquiries.read');
-    Route::delete('hire-inquiries/{id}', [\App\Http\Controllers\Admin\HireInquiryController::class, 'destroy'])->name('hire-inquiries.destroy');
+    Route::get('hire-inquiries/data', [HireInquiryController::class, 'data'])->name('hire-inquiries.data');
+    Route::get('hire-inquiries', [HireInquiryController::class, 'index'])->name('hire-inquiries.index');
+    Route::get('hire-inquiries/{id}', [HireInquiryController::class, 'show'])->name('hire-inquiries.show');
+    Route::patch('hire-inquiries/{id}/read', [HireInquiryController::class, 'markRead'])->name('hire-inquiries.read');
+    Route::delete('hire-inquiries/{id}', [HireInquiryController::class, 'destroy'])->name('hire-inquiries.destroy');
 
     // Subscribers
-    Route::get('subscribers/data', [\App\Http\Controllers\Admin\SubscriberController::class, 'data'])->name('subscribers.data');
-    Route::get('subscribers', [\App\Http\Controllers\Admin\SubscriberController::class, 'index'])->name('subscribers.index');
-    Route::delete('subscribers/{id}', [\App\Http\Controllers\Admin\SubscriberController::class, 'destroy'])->name('subscribers.destroy');
+    Route::get('subscribers/data', [SubscriberController::class, 'data'])->name('subscribers.data');
+    Route::get('subscribers', [SubscriberController::class, 'index'])->name('subscribers.index');
+    Route::delete('subscribers/{id}', [SubscriberController::class, 'destroy'])->name('subscribers.destroy');
 
     // Settings
-    Route::get('settings', [\App\Http\Controllers\Admin\SettingController::class, 'index'])->name('settings.index');
-    Route::patch('settings', [\App\Http\Controllers\Admin\SettingController::class, 'update'])->name('settings.update');
+    Route::get('settings', [SettingController::class, 'index'])->name('settings.index');
+    Route::patch('settings', [SettingController::class, 'update'])->name('settings.update');
 
     // Cache commands for hosting without SSH, e.g. /admin/artisan/view-clear
     Route::get('artisan/{command}', function (string $command) {
         $commands = [
             'optimize-clear' => 'optimize:clear', // clear everything below
-            'cache-clear'    => 'cache:clear',
-            'config-clear'   => 'config:clear',
-            'route-clear'    => 'route:clear',
-            'view-clear'     => 'view:clear',
-            'event-clear'    => 'event:clear',
-            'optimize'       => 'optimize',       // build config, route, view & event caches
-            'config-cache'   => 'config:cache',
-            'route-cache'    => 'route:cache',
-            'view-cache'     => 'view:cache',
-            'event-cache'    => 'event:cache',
+            'cache-clear' => 'cache:clear',
+            'config-clear' => 'config:clear',
+            'route-clear' => 'route:clear',
+            'view-clear' => 'view:clear',
+            'event-clear' => 'event:clear',
+            'optimize' => 'optimize',       // build config, route, view & event caches
+            'config-cache' => 'config:cache',
+            'route-cache' => 'route:cache',
+            'view-cache' => 'view:cache',
+            'event-cache' => 'event:cache',
         ];
 
         Artisan::call($commands[$command]);
         $output = trim(Artisan::output()) ?: 'Done.';
 
-        return response('<pre>php artisan ' . $commands[$command] . "\n\n" . e($output) . '</pre>');
+        return response('<pre>php artisan '.$commands[$command]."\n\n".e($output).'</pre>');
     })->whereIn('command', ['optimize-clear', 'cache-clear', 'config-clear', 'route-clear', 'view-clear', 'event-clear', 'optimize', 'config-cache', 'route-cache', 'view-cache', 'event-cache'])
-      ->name('artisan');
+        ->name('artisan');
 });

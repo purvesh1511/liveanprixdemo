@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\BlogCategory;
 
+use App\Models\BlogCategory;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Str;
 
@@ -9,7 +10,7 @@ class StoreBlogCategoryRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return $this->user()->can('create', \App\Models\BlogCategory::class);
+        return $this->user()->can('create', BlogCategory::class);
     }
 
     public function rules(): array

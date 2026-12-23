@@ -13,7 +13,7 @@ final class DataTableQuery
 {
     /**
      * @param  array<int, string>  $searchable  Columns safe to search with LIKE.
-     * @param  array<int, string>  $sortable    Columns safe to order by.
+     * @param  array<int, string>  $sortable  Columns safe to order by.
      * @return array{draw: int, recordsTotal: int, recordsFiltered: int, models: Collection}
      */
     public static function apply(
@@ -28,7 +28,7 @@ final class DataTableQuery
         $recordsTotal = (clone $query)->count();
 
         if ($request->search !== '' && $searchable !== []) {
-            $term = '%' . self::escapeLike($request->search) . '%';
+            $term = '%'.self::escapeLike($request->search).'%';
 
             $query->where(function (Builder $builder) use ($searchable, $term): void {
                 foreach ($searchable as $column) {

@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Http\Controllers;
 
 use App\Models\BlogPost;
@@ -42,18 +43,18 @@ class SitemapController extends Controller
             $lastmod = $this->pageLastModified($page['loc'], $latestPost);
 
             $xml .= '<url>';
-            $xml .= '<loc>' . $url . $page['loc'] . '</loc>';
+            $xml .= '<loc>'.$url.$page['loc'].'</loc>';
             if ($lastmod) {
-                $xml .= '<lastmod>' . $lastmod->toIso8601String() . '</lastmod>';
+                $xml .= '<lastmod>'.$lastmod->toIso8601String().'</lastmod>';
             }
-            $xml .= '<priority>' . $page['priority'] . '</priority>';
+            $xml .= '<priority>'.$page['priority'].'</priority>';
             $xml .= '</url>';
         }
 
         foreach ($posts as $post) {
             $xml .= '<url>';
-            $xml .= '<loc>' . $url . '/blog/' . $post->slug . '</loc>';
-            $xml .= '<lastmod>' . $post->updated_at->toIso8601String() . '</lastmod>';
+            $xml .= '<loc>'.$url.'/blog/'.$post->slug.'</loc>';
+            $xml .= '<lastmod>'.$post->updated_at->toIso8601String().'</lastmod>';
             $xml .= '<priority>0.7</priority>';
             $xml .= '</url>';
         }
@@ -73,7 +74,7 @@ class SitemapController extends Controller
             return $latestPost;
         }
 
-        $view = resource_path('views/pages/' . ($loc === '/' ? 'home' : ltrim($loc, '/')) . '.blade.php');
+        $view = resource_path('views/pages/'.($loc === '/' ? 'home' : ltrim($loc, '/')).'.blade.php');
 
         return is_file($view) ? Carbon::createFromTimestamp(filemtime($view)) : null;
     }

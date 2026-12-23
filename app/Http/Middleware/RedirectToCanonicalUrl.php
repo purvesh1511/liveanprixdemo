@@ -28,7 +28,7 @@ class RedirectToCanonicalUrl
         $query = parse_url($uri, PHP_URL_QUERY);
 
         $clean = preg_replace('#^(/public)?/index(\.php)?(?=/|$)#i', '', $path);
-        $clean = '/' . trim(preg_replace('#/{2,}#', '/', $clean), '/');
+        $clean = '/'.trim(preg_replace('#/{2,}#', '/', $clean), '/');
 
         // Old static-site URLs like /seo.php -> /seo, but only when that page exists.
         if (preg_match('#^(.+)\.php$#i', $clean, $m) && $this->routeExists($m[1])) {
@@ -46,7 +46,7 @@ class RedirectToCanonicalUrl
             return $next($request);
         }
 
-        return redirect()->to($canonical . $clean . ($query ? '?' . $query : ''), 301);
+        return redirect()->to($canonical.$clean.($query ? '?'.$query : ''), 301);
     }
 
     private function routeExists(string $path): bool

@@ -11,7 +11,7 @@ return [
     'phone_alt' => '+91 6357476212',
     'address' => 'A-304, Shubh city height, Gandhinagar, Gujarat 382421',
     'city_state_zip' => 'Gandhinagar, Gujarat 382421',
-    'og_image' => env('APP_URL', 'https://www.anprix.com') . '/public/assets/images/anprix-logo.webp',
+    'og_image' => env('APP_URL', 'https://www.anprix.com').'/public/assets/images/anprix-logo.webp',
     'twitter_handle' => '@anprix',
     'country' => 'India',
     'whatsapp_number' => '916357476212',

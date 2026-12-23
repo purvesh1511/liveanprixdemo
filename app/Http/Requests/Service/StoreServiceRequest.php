@@ -2,13 +2,15 @@
 
 namespace App\Http\Requests\Service;
 
+use App\Models\Service;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Support\Str;
 
 class StoreServiceRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return $this->user()->can('create', \App\Models\Service::class);
+        return $this->user()->can('create', Service::class);
     }
 
     public function rules(): array
@@ -45,7 +47,7 @@ class StoreServiceRequest extends FormRequest
     {
         if (empty($this->slug)) {
             $this->merge([
-                'slug' => \Illuminate\Support\Str::slug($this->title),
+                'slug' => Str::slug($this->title),
             ]);
         }
         $this->merge([
